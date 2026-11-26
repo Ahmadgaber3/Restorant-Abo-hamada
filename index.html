@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>كبابجي أبو علاء | المنيو الرسمي</title>
+    
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#5D4037">
+    
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="كبابجي أبو علاء">
+    <link rel="apple-touch-icon" href="images/logooo.png">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* ألوان مستوحاة من اللوجو (بني وبيج) */
+            --bg: #FDFBF7; 
+            --main-text: #3E2723; 
+            --desc-text: #6D4C41;
+            --accent: #5D4037; 
+            --yellow-gold: #8D6E63; 
+            --white: #ffffff; 
+            --header-bg: #ffffff;
+            --card-shadow: rgba(93, 64, 55, 0.08);
+            --border-color: #E0D5D2;
+            --price-bg: #F5EFEB;
+        }
+
+        body.dark-mode {
+            --bg: #1A1514; 
+            --main-text: #F5F5DC;
+            --desc-text: #BCAAA4;
+            --accent: #A1887F; 
+            --yellow-gold: #D7CCC8;
+            --white: #2D2321;
+            --header-bg: #2D2321;
+            --card-shadow: rgba(0, 0, 0, 0.4);
+            --border-color: #4E342E;
+            --price-bg: #3E2723;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent; }
+        
+        body { 
+            background-color: var(--bg); 
+            color: var(--main-text); 
+            line-height: 1.6; 
+            overflow-x: hidden; 
+            padding-bottom: 30px; 
+        }
+
+        /* شاشة البداية */
+        #splash-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: radial-gradient(circle, rgba(93, 64, 55, 0.15) 0%, rgba(0, 0, 0, 0.1) 100%), url('images/splash-bg.jpg');
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            z-index: 9999;
+            display: flex; justify-content: center; align-items: flex-end;
+            padding: 0 20px 190px 20px;
+            transition: 0.6s ease-out;
+            filter: brightness(105%) contrast(100%);
+        }
+        
+        .loader-content { text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; max-width: 360px; padding: 0 15px; }
+
+        .loading-bar { width: 100%; max-width: 260px; height: 8px; background: rgba(0, 0, 0, 0.15); margin: 0 auto 15px auto; border-radius: 10px; overflow: hidden; position: relative; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); }
+        .loading-bar span { display: block; width: 0%; height: 100%; background: var(--accent); border-radius: 10px; transition: width 0.03s linear; }
+        
+        .creative-counter {
+            font-size: 1.2rem; font-weight: 900; color: #ffffff; background: rgba(62, 39, 35, 0.85); padding: 10px 24px; border-radius: 35px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3); border: 1.5px solid rgba(255, 255, 255, 0.4);
+        }
+        .creative-counter span { color: #D7CCC8; font-variant-numeric: tabular-nums; font-size: 1.25rem; }
+        
+        .splash-hidden { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+
+        /* الهيدر */
+        header { background: var(--header-bg); position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 15px var(--card-shadow); display: flex; flex-direction: column; align-items: center; padding: 8px 0 0 0; }
+        .header-top { width: 100%; display: flex; align-items: center; justify-content: center; position: relative; margin-bottom: 4px; min-height: 88px; padding: 0 15px; }
+        
+        .header-right-actions { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); display: flex; align-items: center; gap: 6px; z-index: 10; }
+        .header-left-actions { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); display: flex; align-items: center; gap: 6px; z-index: 10; }
+
+        .theme-toggle, .admin-trigger-btn {
+            width: 38px; height: 38px; background: var(--bg); border-radius: 12px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 1.15rem; border: 1px solid var(--border-color); color: var(--main-text); box-shadow: 0 2px 6px var(--card-shadow); transition: transform 0.15s ease;
+        }
+        .theme-toggle:active, .admin-trigger-btn:active { transform: scale(0.92); }
+
+        .header-logo-container { width: 78px; height: 78px; border-radius: 18px; background: var(--white); padding: 4px; box-shadow: 0 6px 20px var(--card-shadow); overflow: hidden; display: flex; align-items: center; justify-content: center; border: 2px solid var(--accent); }
+        .header-logo { width: 100%; height: 100%; border-radius: 12px; object-fit: cover; }
+
+        .header-brand-info { text-align: center; width: 100%; padding: 2px 15px 6px 15px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
+        .app-inner-title { font-size: 1.35rem; font-weight: 800; color: var(--accent); letter-spacing: 0.5px; line-height: 1.2; }
+        .app-inner-sub { font-size: 0.95rem; font-weight: 700; color: var(--desc-text); margin-bottom: 2px; }
+
+        /* شريط التصنيفات */
+        .category-nav { display: flex; overflow-x: auto; white-space: nowrap; padding: 10px 14px; gap: 16px; scrollbar-width: none; background: var(--header-bg); width: 100%; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); scroll-behavior: smooth; margin-top: 4px; -webkit-overflow-scrolling: touch; }
+        .category-nav::-webkit-scrollbar { display: none; }
+
+        .cat-item { display: flex; flex-direction: column; align-items: center; min-width: max-content; flex-shrink: 0; padding: 0 4px; cursor: pointer; }
+        .cat-img-box { width: 54px; height: 54px; border-radius: 16px; background: #e0e0e0; overflow: hidden; border: 2.5px solid transparent; transition: 0.2s; }
+        .cat-img-box img { width: 100%; height: 100%; object-fit: cover; }
+        .cat-item.active .cat-img-box { border-color: var(--accent); transform: scale(1.04); }
+        .cat-item span { font-size: 0.78rem; font-weight: 700; color: var(--desc-text); margin-top: 5px; white-space: nowrap; text-align: center; }
+        .cat-item.active span { color: var(--accent); }
+        
+        /* التصميم الجديد للكارت */
+        .menu-list { padding: 15px; max-width: 600px; margin: auto; }
+        
+        .food-card { 
+            background: var(--white); 
+            border-radius: 16px; 
+            margin-bottom: 12px; 
+            display: flex; 
+            padding: 12px; 
+            gap: 14px; 
+            align-items: center; 
+            box-shadow: 0 3px 12px var(--card-shadow); 
+            border: 1px solid var(--border-color); 
+        }
+        .food-card.disabled-item { opacity: 0.6; filter: grayscale(0.5); }
+        
+        /* الصورة */
+        .item-img-box { 
+            width: 110px; 
+            height: 110px; 
+            border-radius: 12px; 
+            overflow: hidden; 
+            background: #f9f9f9;
+            flex-shrink: 0; 
+            border: 1px solid #eee;
+        }
+        .item-img-box img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover;
+        }
+        
+        /* معلومات الصنف */
+        .food-info { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+        .food-name { font-weight: 800; font-size: 1.05rem; color: var(--main-text); margin-bottom: 2px; }
+        .food-desc { font-size: 0.75rem; color: var(--desc-text); line-height: 1.3; margin-bottom: 8px; }
+        
+        /* الأسعار الجديدة (أنيقة ومرتبة) */
+        .price-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 4px;
+        }
+        
+        .price-badge {
+            background: var(--price-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 4px 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+        }
+        
+        .price-size { color: var(--desc-text); font-weight: 700; }
+        .price-amount { color: var(--accent); font-weight: 900; }
+        
+        .not-available-badge {
+            background: #ffebee; color: #c62828; font-size: 0.7rem; font-weight: 800; padding: 2px 8px; border-radius: 6px; margin-right: 5px;
+        }
+
+        /* الفوتر */
+        .restaurant-footer { padding: 30px 20px; text-align: center; background: var(--white); border-top: 1px solid var(--border-color); margin-top: 20px; }
+        .branches-container { margin: 15px 0 10px 0; font-size: 0.85rem; color: var(--desc-text); text-align: right; background: var(--bg); padding: 15px; border-radius: 16px; border: 1px solid var(--border-color); line-height: 1.8; }
+        .branch-item strong { color: var(--accent); display: block; font-size: 1rem; margin-bottom: 5px; }
+        
+        .complaints-box { background: rgba(93, 64, 55, 0.08); border: 1.5px dashed var(--accent); border-radius: 16px; padding: 15px; margin-bottom: 15px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+        .complaints-title { font-size: 0.9rem; font-weight: 800; color: var(--accent); display: flex; align-items: center; gap: 5px; }
+        .complaints-number { font-size: 1.1rem; font-weight: 900; color: var(--main-text); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; background: var(--white); padding: 6px 16px; border-radius: 20px; border: 1px solid var(--border-color); margin-top: 3px; }
+
+        .footer-rights { font-size: 0.8rem; color: var(--main-text); font-weight: 700; margin-bottom: 5px; }
+        .dev-credit { font-size: 0.85rem; color: var(--desc-text); font-weight: 700; }
+        .dev-credit a { color: var(--accent); text-decoration: none; display: block; margin-top: 3px; }
+
+        /* لوحة التحكم (الأدمن) */
+        .admin-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.75); z-index: 4000; display: none; justify-content: center; align-items: center; padding: 14px; }
+        .admin-box { background: var(--white); width: 100%; max-width: 480px; border-radius: 28px; padding: 22px; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 50px rgba(0,0,0,0.3); animation: smoothFadeIn 0.2s ease-out; }
+        
+        .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+        .admin-header h3 { font-size: 1.25rem; font-weight: 900; color: var(--accent); display: flex; align-items: center; gap: 6px; }
+        .admin-close { background: var(--bg); border: 1px solid var(--border-color); width: 34px; height: 34px; border-radius: 50%; font-weight: 800; cursor: pointer; color: var(--main-text); display: flex; align-items: center; justify-content: center; }
+
+        .admin-cards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .admin-nav-card { background: #ffffff; border: 2px solid var(--border-color); border-radius: 22px; padding: 16px 12px 14px 12px; text-align: center; cursor: pointer; transition: transform 0.15s ease, border-color 0.15s ease; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; min-height: 175px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
+        .admin-nav-card:active { transform: scale(0.96); border-color: var(--accent); }
+        .card-avatar-box { width: 62px; height: 62px; border-radius: 50%; background: #FFF8E1; display: flex; align-items: center; justify-content: center; margin-bottom: 8px; font-size: 2rem; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .card-avatar-box.orange-bg { background: #FBE9E7; }
+        .card-avatar-box.green-bg { background: #E8F5E9; }
+        .card-title { font-size: 1rem; font-weight: 900; color: #0f172a; margin-bottom: 4px; line-height: 1.2; }
+        .card-subtitle { font-size: 0.72rem; font-weight: 700; color: #64748b; line-height: 1.35; }
+
+        .floating-sub-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.78); z-index: 5500; display: none; justify-content: center; align-items: center; padding: 16px; }
+        .floating-card-box { background: var(--white); width: 100%; max-width: 460px; border-radius: 28px; padding: 20px; max-height: 85vh; overflow-y: auto; box-shadow: 0 25px 60px rgba(0,0,0,0.45); animation: smoothFadeIn 0.2s cubic-bezier(0.25, 1, 0.5, 1); border: 1px solid var(--border-color); }
+        @keyframes smoothFadeIn { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        .floating-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 2px solid var(--border-color); padding-bottom: 10px; }
+        .floating-header h4 { font-size: 1.15rem; font-weight: 900; color: var(--accent); display: flex; align-items: center; gap: 6px; }
+
+        .admin-custom-input-group { margin-bottom: 12px; text-align: right; }
+        .admin-custom-input-group label { display: block; font-size: 0.85rem; font-weight: 800; color: var(--main-text); margin-bottom: 6px; }
+        .admin-custom-input-group input { width: 100%; padding: 13px 14px; background: var(--bg); border: 1.5px solid var(--border-color); border-radius: 14px; font-size: 0.9rem; color: var(--main-text); outline: none; }
+        .admin-custom-input-group input:focus { border-color: var(--accent); }
+        .admin-save-btn { width: 100%; background: var(--accent); color: white; border: none; padding: 14px; border-radius: 14px; font-weight: 900; font-size: 0.95rem; cursor: pointer; margin-top: 8px; box-shadow: 0 4px 12px rgba(93, 64, 55, 0.25); }
+
+        .switch-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: var(--bg); border-radius: 14px; margin-bottom: 8px; border: 1px solid var(--border-color); }
+        .switch-label { font-weight: 800; font-size: 0.86rem; color: var(--main-text); }
+        .switch { position: relative; display: inline-block; width: 48px; height: 26px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .2s; border-radius: 34px; }
+        .slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 3px; bottom: 3px; background-color: white; transition: .2s; border-radius: 50%; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        input:checked + .slider { background-color: var(--accent); }
+        input:checked + .slider:before { transform: translateX(22px); }
+
+        .admin-global-actions { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+        .admin-action-btn { flex: 1; min-width: 120px; padding: 9px; border: none; border-radius: 12px; font-weight: 800; font-size: 0.82rem; cursor: pointer; color: white; }
+        .btn-enable-all { background: #27ae60; }
+        .btn-disable-all { background: #d32f2f; }
+
+        .pass-form input { width: 100%; padding: 14px; border-radius: 14px; border: 1px solid var(--border-color); background: var(--bg); color: var(--main-text); margin-bottom: 12px; font-size: 0.95rem; text-align: center; }
+        .pass-form button { width: 100%; padding: 14px; border-radius: 14px; border: none; background: var(--accent); color: white; font-weight: 800; cursor: pointer; }
+        
+        .current-logged-branch-badge { background: rgba(93, 64, 55, 0.12); color: var(--accent); border: 1.5px solid var(--accent); border-radius: 12px; padding: 8px 12px; font-size: 0.85rem; font-weight: 800; margin-bottom: 14px; display: flex; align-items: center; justify-content: center; }
+    </style>
+</head>
+<body>
+
+    <div id="splash-screen">
+        <div class="loader-content">
+            <div class="loading-bar"><span id="progressBarFill"></span></div>
+            <div class="creative-counter">أشهى المشويات في مصر # <span id="loadPercentage">0</span>%</div>
+        </div>
+    </div>
+
+    <header>
+        <div class="header-top">
+            <div class="header-right-actions">
+                <button class="admin-trigger-btn" onclick="openAdminPanel()" title="لوحة التحكم">⚙️</button>
+            </div>
+            
+            <div class="header-logo-container">
+                <img src="images/logooo.png" class="header-logo" alt="لوجو كبابجي أبو علاء" onerror="this.src='images/default.jpg'">
+            </div>
+
+            <div class="header-left-actions">
+                <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn" title="الوضع الليلي / النهاري">🌙</button>
+            </div>
+        </div>
+        <div class="header-brand-info">
+            <div class="app-inner-title">كبابجي أبو علاء</div>
+            <div class="app-inner-sub">Kababgy Abu Alaa</div>
+        </div>
+        <div class="category-nav" id="catNav"></div>
+    </header>
+
+    <div id="menuList" class="menu-list"></div>
+
+    <!-- لوحة التحكم -->
+    <div class="admin-modal" id="adminModal" onclick="if(event.target==this) closeAdminPanel()">
+        <div class="admin-box">
+            <div class="admin-header">
+                <h3>⚙️ واجهة الإدارة والتحكم</h3>
+                <button class="admin-close" onclick="closeAdminPanel()">✕</button>
+            </div>
+            
+            <div id="adminAuthView">
+                <div class="pass-form">
+                    <div style="background: rgba(93, 64, 55, 0.08); border: 1.5px solid var(--accent); border-radius: 14px; padding: 10px; margin-bottom: 15px; font-weight: 800; font-size: 0.9rem; text-align: center; color: var(--accent);">
+                        📍 الإدارة للمطعم
+                    </div>
+                    <p style="margin-bottom: 12px; font-weight: 800; font-size: 0.88rem; text-align: center; color: var(--desc-text);">أدخل كلمة المرور للدخول للوحة:</p>
+                    <input type="password" id="adminPassInput" placeholder="كلمة المرور" autofocus>
+                    <button onclick="verifyAdminPassword()">دخول لوحة التحكم</button>
+                </div>
+            </div>
+
+            <div id="adminDashboardView" style="display: none;">
+                <div class="current-logged-branch-badge">
+                    <span>📍 لوحة تحكم المطعم</span>
+                </div>
+
+                <div class="admin-cards-grid">
+                    <div class="admin-nav-card" onclick="openFloatingModal('statusModal')">
+                        <div class="card-avatar-box orange-bg">📦</div>
+                        <div class="card-title">إدارة الأصناف</div>
+                        <div class="card-subtitle">تشغيل وإيقاف الوجبات بالمطعم (متوفر/غير متوفر)</div>
+                    </div>
+
+                    <div class="admin-nav-card" onclick="openFloatingModal('contactsModal')">
+                        <div class="card-avatar-box green-bg">📞</div>
+                        <div class="card-title">أرقام المطعم</div>
+                        <div class="card-subtitle">تعديل أرقام الهواتف والشكاوى في الفوتر</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="floating-sub-modal" id="contactsModal" onclick="if(event.target==this) closeFloatingModal('contactsModal')">
+        <div class="floating-card-box">
+            <div class="floating-header">
+                <h4>📞 التحكم في أرقام المطعم</h4>
+                <button class="admin-close" onclick="closeFloatingModal('contactsModal')">✕</button>
+            </div>
+            
+            <div style="background: rgba(93, 64, 55, 0.08); border: 1.5px solid var(--accent); border-radius: 16px; padding: 12px; margin-bottom: 14px;">
+                <div style="font-weight: 900; font-size: 0.98rem; color: var(--accent); margin-bottom: 10px;">🟢 بيانات المطعم:</div>
+                
+                <div class="admin-custom-input-group">
+                    <label>📱 رقم الحجز/الطلبات (واتساب):</label>
+                    <input type="tel" id="edit_order_phone" placeholder="01063014589">
+                </div>
+                <div class="admin-custom-input-group">
+                    <label>📞 رقم الفوتر (1):</label>
+                    <input type="tel" id="edit_display_phone1" placeholder="01555557033">
+                </div>
+                <div class="admin-custom-input-group">
+                    <label>📞 رقم الفوتر (2):</label>
+                    <input type="tel" id="edit_display_phone2" placeholder="01555557044">
+                </div>
+                <div class="admin-custom-input-group">
+                    <label>⚠️ رقم الشكاوى:</label>
+                    <input type="tel" id="edit_complaint_phone" placeholder="01063014589">
+                </div>
+            </div>
+
+            <button class="admin-save-btn" onclick="saveContactsToFirebase()">💾 حفظ وتحديث الأرقام فوراً</button>
+        </div>
+    </div>
+
+    <div class="floating-sub-modal" id="statusModal" onclick="if(event.target==this) closeFloatingModal('statusModal')">
+        <div class="floating-card-box">
+            <div class="floating-header">
+                <h4>📦 إدارة وحالة الأصناف</h4>
+                <button class="admin-close" onclick="closeFloatingModal('statusModal')">✕</button>
+            </div>
+            
+            <div style="background: rgba(93, 64, 55, 0.08); border: 1.5px solid var(--accent); border-radius: 14px; padding: 10px 14px; margin-bottom: 14px; font-weight: 800; font-size: 0.88rem; color: var(--accent); text-align: center;">
+                📍 إدارة أصناف المطعم
+            </div>
+
+            <div class="admin-global-actions">
+                <button class="admin-action-btn btn-enable-all" onclick="setAllItemsStatus(true)">✅ تشغيل جميع الأصناف</button>
+                <button class="admin-action-btn btn-disable-all" onclick="setAllItemsStatus(false)">🛑 إيقاف جميع الأصناف</button>
+            </div>
+            <div id="adminItemsList">جاري تحميل الأصناف...</div>
+        </div>
+    </div>
+
+    <footer class="restaurant-footer">
+        <div class="branches-container" id="footerBranchesContainer"></div>
+
+        <div class="complaints-container" id="footerComplaintsContainer" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px;"></div>
+
+        <p class="footer-rights">جميع الحقوق محفوظة لـ كبابجي أبو علاء 2026 ©</p>
+        <div class="dev-credit">
+            Designed by eng / Ahmed Jaber
+            <a href="tel:01030252806">📞 01030252806</a>
+        </div>
+    </footer>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+        import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+        // ✅ إعدادات Firebase 
+        const firebaseConfig = {
+          apiKey: "AIzaSyDmfFQebI0F8z6_jyn-dqqXVKDjrWVzrV0",
+          authDomain: "dalaa-kersh.firebaseapp.com",
+          projectId: "dalaa-kersh",
+          storageBucket: "dalaa-kersh.firebasestorage.app",
+          messagingSenderId: "342388919338",
+          appId: "1:342388919338:web:bf1e0d4c3fb5b4c01ac753",
+          measurementId: "G-C889TX533T"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        window.db = db;
+        window.firebaseModules = { doc, getDoc, setDoc, onSnapshot };
+        
+        window.dispatchEvent(new Event('firebase-ready'));
+    </script>
+
+    <script>
+        const IMAGES_PATH = "./images/"; 
+        
+        // المنيو الخاص بك مع أسماء الصور الإنجليزية
+        const hardcodedMenuData = [
+            { id: "m1", category: "المشويات", name: "كباب ضاني", desc: "أشهى كباب ضاني مشوي على الفحم", img: IMAGES_PATH+"kabab_dani.jpg", price: "300", variants: [{size: 'ربع', price: '300'}, {size: 'نص', price: '600'}, {size: 'كيلو', price: '1200'}] },
+            { id: "m2", category: "المشويات", name: "ريش ضاني", desc: "ريش ضاني طرية ومشوية", img: IMAGES_PATH+"reesh_dani.jpg", price: "325", variants: [{size: 'ربع', price: '325'}, {size: 'نص', price: '650'}, {size: 'كيلو', price: '1300'}] },
+            { id: "m3", category: "المشويات", name: "فتا ضاني", desc: "فتة لحم ضاني بالخل والثوم", img: IMAGES_PATH+"fatta_dani.jpg", price: "325", variants: [{size: 'ربع', price: '325'}, {size: 'نص', price: '650'}, {size: 'كيلو', price: '1300'}] },
+            { id: "m4", category: "المشويات", name: "مشكل", desc: "مشكل مشويات متنوعة", img: IMAGES_PATH+"mashkal.jpg", price: "250", variants: [{size: 'ربع', price: '250'}, {size: 'نص', price: '500'}, {size: 'كيلو', price: '1000'}] },
+            { id: "m5", category: "المشويات", name: "كفتة ضاني", desc: "كفتة ضاني مشوية على الفحم", img: IMAGES_PATH+"kofta_dani.jpg", price: "175", variants: [{size: 'ربع', price: '175'}, {size: 'نص', price: '350'}, {size: 'كيلو', price: '700'}] },
+            { id: "m6", category: "المشويات", name: "نيفة ضاني", desc: "نيفة ضاني مميزة", img: IMAGES_PATH+"neefa_dani.jpg", price: "250", variants: [{size: 'ربع', price: '250'}, {size: 'نص', price: '500'}, {size: 'كيلو', price: '1000'}] },
+            { id: "m7", category: "المشويات", name: "لحم شرائح كندوز", desc: "شرائح لحم كندوز", img: IMAGES_PATH+"lahm_sharaih.jpg", price: "250", variants: [{size: 'ربع', price: '250'}, {size: 'نص', price: '500'}, {size: 'كيلو', price: '1000'}] },
+            { id: "m8", category: "المشويات", name: "كفتة كندوز", desc: "كفتة لحم كندوز", img: IMAGES_PATH+"kofta_kandooz.jpg", price: "130", variants: [{size: 'ربع', price: '130'}, {size: 'نص', price: '245'}, {size: 'كيلو', price: '480'}] },
+            { id: "m9", category: "المشويات", name: "كفتة ميكس", desc: "كفتة ميكس لحمة وفراخ", img: IMAGES_PATH+"kofta_mix.jpg", price: "160", variants: [{size: 'ربع', price: '160'}, {size: 'نص', price: '300'}, {size: 'كيلو', price: '600'}] },
+            { id: "m10", category: "المشويات", name: "سجق ميكس", desc: "سجق بلدي مشوي", img: IMAGES_PATH+"sogo2_mix.jpg", price: "180", variants: [{size: 'ربع', price: '180'}, {size: 'نص', price: '380'}, {size: 'كيلو', price: '720'}] },
+            { id: "m11", category: "المشويات", name: "طرب كندوز", desc: "طرب لحم كندوز", img: IMAGES_PATH+"tarb_kandooz.jpg", price: "200", variants: [{size: 'ربع', price: '200'}, {size: 'نص', price: '400'}, {size: 'كيلو', price: '800'}] },
+            { id: "m12", category: "المشويات", name: "مواضيع و كلاوي", desc: "مواضيع وكلاوي مشوية", img: IMAGES_PATH+"mawadee_kalawy.jpg", price: "225", variants: [{size: 'ربع', price: '225'}, {size: 'نص', price: '450'}, {size: 'كيلو', price: '900'}] },
+            { id: "m13", category: "المشويات", name: "كبدة ضاني", desc: "كبدة ضاني مشوية", img: IMAGES_PATH+"kebda_dani.jpg", price: "180", variants: [{size: 'ربع', price: '180'}, {size: 'نص', price: '360'}, {size: 'كيلو', price: '720'}] },
+            { id: "m14", category: "المشويات", name: "ورقة ضاني بالفتة", desc: "ورقة محشي بالفتة واللحمة", img: IMAGES_PATH+"wara2_fatta.jpg", price: "400", variants: null },
+            { id: "m15", category: "المشويات", name: "حمام محشي", desc: "حمام محشي بالأرز", img: IMAGES_PATH+"hamam_mahshi.jpg", price: "230", variants: null },
+            { id: "m16", category: "المشويات", name: "سمان مشوي", desc: "سمان مشوي على الفحم", img: IMAGES_PATH+"saman_mashwi.jpg", price: "130", variants: null },
+            { id: "m17", category: "المشويات", name: "كفتة وطرب", desc: "طبق كفتة وطرب", img: IMAGES_PATH+"kofta_tarb.jpg", price: "165", variants: [{size: 'ربع', price: '165'}, {size: 'نص', price: '330'}, {size: 'كيلو', price: '660'}] },
+            { id: "m18", category: "المشويات", name: "فراخ مشوية", desc: "فراخ مشوية على الفحم", img: IMAGES_PATH+"farakh_mashwi.jpg", price: "95", variants: [{size: 'ربع', price: '95'}, {size: 'نص', price: '160'}, {size: 'فرخة', price: '320'}] },
+            
+            { id: "t1", category: "الطواجن", name: "طاجن بامية باللحمة", desc: "طاجن بامية باللحمة", img: IMAGES_PATH+"tagen_bamia.jpg", price: "290", variants: null },
+            { id: "t2", category: "الطواجن", name: "طاجن لحمة بالبصل", desc: "طاجن لحمة بالبصل", img: IMAGES_PATH+"tagen_lahma_basal.jpg", price: "290", variants: null },
+            { id: "t3", category: "الطواجن", name: "طاجن ورق عنب بالكوارع", desc: "طاجن ورق عنب بالكوارع", img: IMAGES_PATH+"tagen_wara2_3enab.jpg", price: "310", variants: null },
+            { id: "t4", category: "الطواجن", name: "طاجن لحمة بالبطاطس", desc: "طاجن لحمة بالبطاطس", img: IMAGES_PATH+"tagen_lahma_batates.jpg", price: "310", variants: null },
+            { id: "t5", category: "الطواجن", name: "طاجن عكاوي", desc: "طاجن عكاوي", img: IMAGES_PATH+"tagen_3akawy.jpg", price: "310", variants: null },
+
+            { id: "o1", category: "العزائم", name: "صنية عزومة العيلة", desc: "تشكيلة مشويات ضاني وكندوز وفراخ وحمام", img: IMAGES_PATH+"sanya_3azoma_ela.jpg", price: "2485", variants: null },
+            { id: "o2", category: "العزائم", name: "صنية عزومة الاصحاب", desc: "تشكيلة مشويات كفتة وطرب وحمام وكبدة", img: IMAGES_PATH+"sanya_3azoma_ashab.jpg", price: "2765", variants: null },
+            { id: "o3", category: "العزائم", name: "صنية أبو حمادة", desc: "تشكيلة كفتة وطرب وشيش وكبدة", img: IMAGES_PATH+"sanya_abo_hamada.jpg", price: "2280", variants: null },
+            { id: "o4", category: "العزائم", name: "صنية أبو السيد", desc: "تشكيلة كفتة وطرب وسجق وحمام", img: IMAGES_PATH+"sanya_abo_elsayed.jpg", price: "2180", variants: null },
+            { id: "o5", category: "العزائم", name: "صنية أبو خليل", desc: "حمام وكفتة ومشكل وطواجن", img: IMAGES_PATH+"sanya_abo_khalil.jpg", price: "3300", variants: null },
+            { id: "o6", category: "العزائم", name: "صنية أبو المعلم", desc: "كفتة وطرب وشيش وحمام", img: IMAGES_PATH+"sanya_abo_elmo3alem.jpg", price: "2730", variants: null },
+            { id: "o7", category: "العزائم", name: "طبق الكبير", desc: "طبق مشكل كبير", img: IMAGES_PATH+"taba2_elkebeer.jpg", price: "2915", variants: null },
+            { id: "o8", category: "العزائم", name: "طبق الديناميت", desc: "طبق مشويات حار", img: IMAGES_PATH+"taba2_eldynamite.jpg", price: "1320", variants: null },
+            { id: "o9", category: "العزائم", name: "طبق الشلة", desc: "طبق مشويات متنوع", img: IMAGES_PATH+"taba2_elshela.jpg", price: "1940", variants: null },
+            { id: "o10", category: "العزائم", name: "طبق بلطجية", desc: "طبق مشويات ضخم", img: IMAGES_PATH+"taba2_baltagya.jpg", price: "1335", variants: null },
+            { id: "o11", category: "العزائم", name: "طبق علمهم", desc: "طبق مشويات مميز", img: IMAGES_PATH+"taba2_3alemhom.jpg", price: "1340", variants: null },
+            { id: "o12", category: "العزائم", name: "طبق بلطجية (كبير)", desc: "طبق مشويات كبير جداً", img: IMAGES_PATH+"taba2_baltagya_kebeer.jpg", price: "1235", variants: null },
+
+            { id: "a1", category: "المقبلات", name: "از البيانخة", desc: "باذنجان مقلي", img: IMAGES_PATH+"az_elbanankha.jpg", price: "40", variants: null },
+            { id: "a2", category: "المقبلات", name: "از البيانخة والقوانص", desc: "باذنجان وقوانص", img: IMAGES_PATH+"az_banankha_awans.jpg", price: "70", variants: null },
+            { id: "a3", category: "المقبلات", name: "از البطيخة", desc: "بطيخ مخلل", img: IMAGES_PATH+"az_elbateekha.jpg", price: "110", variants: null },
+            { id: "a4", category: "المقبلات", name: "فتة بالكوارع", desc: "فتة كوارع", img: IMAGES_PATH+"fatta_kaware3.jpg", price: "45", variants: null },
+            { id: "a5", category: "المقبلات", name: "مكرونة بشاميل", desc: "مكرونة بشاميل", img: IMAGES_PATH+"macarona_bechamel.jpg", price: "60", variants: null },
+            { id: "a6", category: "المقبلات", name: "حمصي", desc: "حمص باللحمة", img: IMAGES_PATH+"homsy.jpg", price: "60", variants: null },
+            { id: "a7", category: "المقبلات", name: "طرب وعنب", desc: "طرب وورق عنب", img: IMAGES_PATH+"tarb_w_3enab.jpg", price: "70", variants: null },
+            { id: "a8", category: "المقبلات", name: "شورية لسان عصفور", desc: "شوربة لسان عصفور", img: IMAGES_PATH+"shorba_lisan_3asfour.jpg", price: "25", variants: null },
+            { id: "a9", category: "المقبلات", name: "شورية باللحمة", desc: "شوربة لحم", img: IMAGES_PATH+"shorba_lahma.jpg", price: "100", variants: null },
+            { id: "a10", category: "المقبلات", name: "كوارع", desc: "كوارع مطبوخة", img: IMAGES_PATH+"kaware3.jpg", price: "130", variants: null },
+            { id: "a11", category: "المقبلات", name: "ملوخية", desc: "ملوخية باللحمة", img: IMAGES_PATH+"molokheya.jpg", price: "40", variants: null },
+
+            { id: "w1", category: "الوجبات", name: "ربع فراخة + طرب + رز", desc: "وجبة متكاملة", img: IMAGES_PATH+"wagba_farakh_tarb.jpg", price: "210", variants: null },
+            { id: "w2", category: "الوجبات", name: "ربع فراخ + نص كفتة كندوز + رز + بسلة", desc: "وجبة مشبعة", img: IMAGES_PATH+"wagba_farakh_kofta.jpg", price: "185", variants: null },
+            { id: "w3", category: "الوجبات", name: "ربع فراخ + رز + سلطة", desc: "وجبة خفيفة", img: IMAGES_PATH+"wagba_farakh_salta.jpg", price: "180", variants: null },
+            { id: "w4", category: "الوجبات", name: "نص كفتة + سلطة", desc: "نصف كيلو كفتة مع سلطة", img: IMAGES_PATH+"wagba_kofta_salta.jpg", price: "130", variants: null },
+
+            { id: "g1", category: "الجريل", name: "ورقة كبدة", desc: "ورقة كبدة مشوية", img: IMAGES_PATH+"wara2_kebda.jpg", price: "210", variants: null },
+            { id: "g2", category: "الجريل", name: "ورقة مخاصي وكلوي", desc: "ورقة مخاصي وكلوي", img: IMAGES_PATH+"wara2_makhasy.jpg", price: "260", variants: null },
+            { id: "g3", category: "الجريل", name: "ورقة سجق", desc: "ورقة سجق مشوي", img: IMAGES_PATH+"wara2_sogo2.jpg", price: "210", variants: null },
+            { id: "g4", category: "الجريل", name: "ورقة لحمة شرائح", desc: "ورقة شرائح لحم", img: IMAGES_PATH+"wara2_lahma.jpg", price: "275", variants: null },
+
+            { id: "h1", category: "الحواوشي", name: "حواوشي كندوز", desc: "حواوشي لحم كندوز", img: IMAGES_PATH+"hawawshi_kandooz.jpg", price: "80", variants: null },
+            { id: "h2", category: "الحواوشي", name: "حواوشي ميكس", desc: "حواوشي ميكس", img: IMAGES_PATH+"hawawshi_mix.jpg", price: "110", variants: null },
+            { id: "h3", category: "الحواوشي", name: "حواوشي ضاني", desc: "حواوشي لحم ضاني", img: IMAGES_PATH+"hawawshi_dani.jpg", price: "120", variants: null },
+            { id: "h4", category: "الحواوشي", name: "حواوشي مخاصي", desc: "حواوشي مخاصي", img: IMAGES_PATH+"hawawshi_makhasy.jpg", price: "160", variants: null },
+            { id: "h5", category: "الحواوشي", name: "حواوشي سجق", desc: "حواوشي سجق", img: IMAGES_PATH+"hawawshi_sogo2.jpg", price: "135", variants: null },
+
+            { id: "s1", category: "سلطات", name: "سلطة خضراء", desc: "سلطة خضراء طازجة", img: IMAGES_PATH+"salata_khadra.jpg", price: "20", variants: null },
+            { id: "s2", category: "سلطات", name: "سلطة طحينة", desc: "طحينة", img: IMAGES_PATH+"salata_tehina.jpg", price: "20", variants: null },
+            { id: "s3", category: "سلطات", name: "سلطة بابا غنوج", desc: "بابا غنوج", img: IMAGES_PATH+"salata_baba_ghanoug.jpg", price: "20", variants: null },
+            { id: "s4", category: "سلطات", name: "سلطة خيار", desc: "خيار بالزبادي", img: IMAGES_PATH+"salata_khyar.jpg", price: "10", variants: null },
+            { id: "s5", category: "سلطات", name: "مخلل بالجزر", desc: "مخلل", img: IMAGES_PATH+"mokhalel_gazar.jpg", price: "10", variants: null },
+            { id: "s6", category: "سلطات", name: "نتفين وخلال", desc: "مخلل مشكل", img: IMAGES_PATH+"natfeen_w_khelal.jpg", price: "20", variants: null }
+        ];
+
+        let menuData = [...hardcodedMenuData];
+        let itemStatusMap = {}; 
+        let currentActiveCategory = null;
+
+        let singleBranchData = { 
+            id: 'kababgy_abu_alaa', 
+            name: 'كبابجي أبو علاء', 
+            address: 'شارع رين طابق الديابة - بولاق الدكرور', 
+            orderPhone: '201063014589', 
+            displayPhone1: '01555557033', 
+            displayPhone2: '01555557044',
+            complaintPhone: '01063014589'
+        };
+
+        let menuUnsubscribe = null;
+
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            document.getElementById('themeBtn').innerText = isDark ? '☀️' : '🌙';
+        }
+
+        let isCounterRunning = false;
+        function startCreativeCounter() {
+            if (isCounterRunning) return;
+            isCounterRunning = true;
+            const counterEl = document.getElementById('loadPercentage');
+            const barFill = document.getElementById('progressBarFill');
+            let count = 0;
+            const duration = 4000;
+            const intervalTime = duration / 100;
+
+            const timer = setInterval(() => {
+                count++;
+                if (count <= 100) {
+                    if (counterEl) counterEl.innerText = count;
+                    if (barFill) barFill.style.width = count + '%';
+                } else {
+                    clearInterval(timer);
+                }
+            }, intervalTime);
+        }
+
+        function listenToBranchMenuStatus() {
+            if (menuUnsubscribe) menuUnsubscribe();
+            const { doc, onSnapshot } = window.firebaseModules;
+            const db = window.db;
+
+            menuUnsubscribe = onSnapshot(doc(db, "menu_status", singleBranchData.id), (docSnap) => {
+                if (docSnap.exists()) {
+                    itemStatusMap = docSnap.data();
+                } else {
+                    itemStatusMap = {};
+                }
+                if (menuData.length > 0 && currentActiveCategory) {
+                    filterCat(currentActiveCategory);
+                }
+            });
+        }
+
+        function listenToContactsSettings() {
+            const { doc, onSnapshot } = window.firebaseModules;
+            const db = window.db;
+
+            onSnapshot(doc(db, "settings", "contacts"), (docSnap) => {
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    if (data.branches && data.branches.length > 0) {
+                        const bUpdated = data.branches[0];
+                        singleBranchData.orderPhone = bUpdated.orderPhone || singleBranchData.orderPhone;
+                        singleBranchData.displayPhone1 = bUpdated.displayPhone1 || singleBranchData.displayPhone1;
+                        singleBranchData.displayPhone2 = bUpdated.displayPhone2 || singleBranchData.displayPhone2;
+                        singleBranchData.complaintPhone = bUpdated.complaintPhone || singleBranchData.complaintPhone;
+                    }
+                    renderFooterBranches();
+                    renderFooterComplaints();
+                }
+            });
+        }
+
+        function renderFooterComplaints() {
+            const container = document.getElementById('footerComplaintsContainer');
+            if (!container) return;
+
+            container.innerHTML = `
+                <div class="complaints-box">
+                    <div class="complaints-title">
+                        <span>⚠️</span>
+                        <span>قسم الشكاوى والمقترحات</span>
+                    </div>
+                    <a href="tel:${singleBranchData.complaintPhone}" class="complaints-number">
+                        <span>📞</span>
+                        <span>${singleBranchData.complaintPhone}</span>
+                    </a>
+                </div>
+            `;
+        }
+
+        window.addEventListener('firebase-ready', async () => {
+            listenToBranchMenuStatus();
+            listenToContactsSettings();
+        });
+
+        function loadMenu() {
+            startCreativeCounter();
+            renderFooterBranches();
+            renderFooterComplaints();
+
+            setTimeout(() => {
+                document.getElementById('splash-screen').classList.add('splash-hidden');
+            }, 4000);
+        }
+
+        function renderFooterBranches() {
+            document.getElementById('footerBranchesContainer').innerHTML = `
+                <div class="branch-item">
+                    <strong>📍 ${singleBranchData.name}:</strong> ${singleBranchData.address}<br>
+                    📞 ${singleBranchData.displayPhone1} - ${singleBranchData.displayPhone2}
+                </div>
+            `;
+        }
+
+        function renderNav() {
+            const uniqueCats = [...new Set(menuData.map(item => item.category))];
+            if (uniqueCats.length === 0) return;
+
+            if (!currentActiveCategory || !uniqueCats.includes(currentActiveCategory)) {
+                currentActiveCategory = uniqueCats[0];
+            }
+
+            document.getElementById('catNav').innerHTML = uniqueCats.map(cat => `
+                <div class="cat-item ${cat === currentActiveCategory ? 'active' : ''}" onclick="filterCat('${cat}', this)">
+                    <div class="cat-img-box"><img src="${IMAGES_PATH}${cat}.jpg" alt="${cat}" onerror="this.src='${IMAGES_PATH}default.jpg'"></div>
+                    <span>${cat}</span>
+                </div>
+            `).join('');
+            
+            filterCat(currentActiveCategory);
+        }
+
+        function filterCat(cat, el) {
+            currentActiveCategory = cat;
+
+            const allCatItems = document.querySelectorAll('.cat-item');
+            allCatItems.forEach(b => {
+                const label = b.querySelector('span');
+                if (label && label.innerText.trim() === cat.trim()) {
+                    b.classList.add('active');
+                    if (el) {
+                        b.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                    }
+                } else {
+                    b.classList.remove('active');
+                }
+            });
+            
+            document.getElementById('menuList').innerHTML = menuData.filter(i => i.category === cat).map((item, idx) => {
+                let isEnabled = itemStatusMap[item.name] !== false;
+                let disabledClass = isEnabled ? '' : 'disabled-item';
+
+                let variantsHtml = '';
+                if (item.variants && item.variants.length > 0) {
+                    variantsHtml = `
+                    <div class="price-container">
+                        ${item.variants.map(v => `
+                            <div class="price-badge">
+                                <span class="price-size">${v.size}</span>
+                                <span class="price-amount">${v.price} ج.م</span>
+                            </div>
+                        `).join('')}
+                    </div>`;
+                } else {
+                     variantsHtml = `
+                    <div class="price-container">
+                        <div class="price-badge">
+                            <span class="price-size">السعر</span>
+                            <span class="price-amount">${item.price} ج.م</span>
+                        </div>
+                    </div>`;
+                }
+
+                return `
+                <div class="food-card ${disabledClass}">
+                    <div class="item-img-box">
+                        <img src="${item.img}" alt="${item.name}" loading="lazy" onerror="this.src='${IMAGES_PATH}default.jpg'">
+                    </div>
+                    <div class="food-info">
+                        <div>
+                            <span class="food-name">${item.name}</span>
+                            ${!isEnabled ? '<span class="not-available-badge">غير متوفر</span>' : ''}
+                            <p class="food-desc">${item.desc}</p>
+                        </div>
+                        ${variantsHtml}
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function openAdminPanel() {
+            document.getElementById('adminPassInput').value = '';
+            document.getElementById('adminAuthView').style.display = 'block';
+            document.getElementById('adminDashboardView').style.display = 'none';
+            document.getElementById('adminModal').style.display = 'flex';
+        }
+
+        function closeAdminPanel() {
+            document.getElementById('adminModal').style.display = 'none';
+        }
+
+        function openFloatingModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.style.display = 'flex';
+                if (modalId === 'statusModal') {
+                    fetchAdminBranchItems();
+                }
+                if (modalId === 'contactsModal') {
+                    populateContactsAdminFields();
+                }
+            }
+        }
+
+        function closeFloatingModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        function populateContactsAdminFields() {
+            document.getElementById('edit_order_phone').value = singleBranchData.orderPhone.replace(/^20/, '0');
+            document.getElementById('edit_display_phone1').value = singleBranchData.displayPhone1;
+            document.getElementById('edit_display_phone2').value = singleBranchData.displayPhone2;
+            document.getElementById('edit_complaint_phone').value = singleBranchData.complaintPhone;
+        }
+
+        async function saveContactsToFirebase() {
+            const formatWaPhone = (p) => {
+                let pure = p.replace(/[^0-9]/g, '');
+                if (pure.startsWith('0')) return '2' + pure;
+                if (!pure.startsWith('20') && pure.length === 11) return '2' + pure;
+                return pure;
+            };
+
+            const updatedBranch = { 
+                id: singleBranchData.id, 
+                orderPhone: formatWaPhone(document.getElementById('edit_order_phone').value.trim()), 
+                displayPhone1: document.getElementById('edit_display_phone1').value.trim(),
+                displayPhone2: document.getElementById('edit_display_phone2').value.trim(),
+                complaintPhone: document.getElementById('edit_complaint_phone').value.trim()
+            };
+
+            try {
+                const { doc, setDoc } = window.firebaseModules;
+                const db = window.db;
+                await setDoc(doc(db, "settings", "contacts"), {
+                    branches: [updatedBranch],
+                    lastUpdated: Date.now()
+                });
+
+                alert("✅ تم حفظ وتحديث كافة الأرقام بنجاح!");
+                closeFloatingModal('contactsModal');
+            } catch (err) {
+                console.error("Error saving contacts:", err);
+                alert("حدث خطأ أثناء حفظ الأرقام");
+            }
+        }
+
+        let adminBranchStatusMap = {};
+
+        async function fetchAdminBranchItems() {
+            const { doc, getDoc } = window.firebaseModules;
+            const db = window.db;
+            try {
+                const docSnap = await getDoc(doc(db, "menu_status", singleBranchData.id));
+                if (docSnap.exists()) {
+                    adminBranchStatusMap = docSnap.data();
+                } else {
+                    adminBranchStatusMap = {};
+                }
+                renderAdminItemsList();
+            } catch (e) {
+                console.error("خطأ في جلب بيانات الأصناف:", e);
+            }
+        }
+
+        async function verifyAdminPassword() {
+            const inputPass = document.getElementById('adminPassInput').value.trim();
+            if (!inputPass) return alert("يرجى إدخال كلمة المرور");
+
+            try {
+                const { doc, getDoc } = window.firebaseModules;
+                const db = window.db;
+                const passDoc = await getDoc(doc(db, "settings", "password"));
+                const correctPass = passDoc.exists() ? String(passDoc.data().value).trim() : "1234";
+
+                if (inputPass === correctPass) {
+                    document.getElementById('adminPassInput').value = '';
+                    document.getElementById('adminAuthView').style.display = 'none';
+                    document.getElementById('adminDashboardView').style.display = 'block';
+                    fetchAdminBranchItems();
+                } else {
+                    alert("كلمة المرور غير صحيحة!");
+                }
+            } catch (e) {
+                alert("حدث خطأ في الاتصال بقاعدة البيانات");
+            }
+        }
+
+        function renderAdminItemsList() {
+            const container = document.getElementById('adminItemsList');
+            if (menuData.length === 0) {
+                container.innerHTML = '<p style="text-align:center; padding:20px;">جاري تحميل الأصناف...</p>';
+                return;
+            }
+
+            container.innerHTML = menuData.map(item => {
+                let isEnabled = adminBranchStatusMap[item.name] !== false;
+                const safeName = item.name.replace(/'/g, "\\'");
+
+                return `
+                <div class="switch-row">
+                    <span class="switch-label">${item.name} (${item.category})</span>
+                    <label class="switch">
+                        <input type="checkbox" ${isEnabled ? 'checked' : ''} onchange="toggleItemStatus('${safeName}', this.checked)">
+                        <span class="slider"></span>
+                    </label>
+                </div>`;
+            }).join('');
+        }
+
+        async function toggleItemStatus(itemName, status) {
+            adminBranchStatusMap[itemName] = status;
+            try {
+                const { doc, setDoc } = window.firebaseModules;
+                const db = window.db;
+                await setDoc(doc(db, "menu_status", singleBranchData.id), adminBranchStatusMap, { merge: true });
+            } catch (e) {
+                console.error("خطأ في تحديث حالة الصنف:", e);
+            }
+        }
+
+        async function setAllItemsStatus(status) {
+            menuData.forEach(item => {
+                adminBranchStatusMap[item.name] = status;
+            });
+            try {
+                const { doc, setDoc } = window.firebaseModules;
+                const db = window.db;
+                await setDoc(doc(db, "menu_status", singleBranchData.id), adminBranchStatusMap);
+                renderAdminItemsList();
+            } catch (e) {
+                console.error("خطأ في تحديث كافة الأصناف:", e);
+            }
+        }
+
+        loadMenu();
+        renderNav();
+    </script>
+</body>
+</html>
