@@ -82,7 +82,10 @@
         header { background: var(--header-bg); position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 15px var(--card-shadow); display: flex; flex-direction: column; align-items: center; padding: 8px 0 0 0; }
         .header-top { width: 100%; display: flex; align-items: center; justify-content: center; position: relative; margin-bottom: 4px; min-height: 88px; padding: 0 15px; }
         
+        /* لوحة التحكم يمين */
         .header-right-actions { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); display: flex; align-items: center; gap: 6px; z-index: 10; }
+        
+        /* الوضع الليلي يسار */
         .header-left-actions { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); display: flex; align-items: center; gap: 6px; z-index: 10; }
 
         .theme-toggle, .admin-trigger-btn {
@@ -145,7 +148,7 @@
         .food-name { font-weight: 800; font-size: 1.05rem; color: var(--main-text); margin-bottom: 2px; }
         .food-desc { font-size: 0.75rem; color: var(--desc-text); line-height: 1.3; margin-bottom: 8px; }
         
-        /* الأسعار الجديدة (أنيقة ومرتبة) */
+        /* الأسعار */
         .price-container {
             display: flex;
             flex-wrap: wrap;
@@ -245,6 +248,7 @@
 
     <header>
         <div class="header-top">
+            <!-- لوحة التحكم يمين -->
             <div class="header-right-actions">
                 <button class="admin-trigger-btn" onclick="openAdminPanel()" title="لوحة التحكم">⚙️</button>
             </div>
@@ -253,6 +257,7 @@
                 <img src="images/logooo.png" class="header-logo" alt="لوجو كبابجي أبو علاء" onerror="this.src='images/default.jpg'">
             </div>
 
+            <!-- الوضع الليلي يسار -->
             <div class="header-left-actions">
                 <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn" title="الوضع الليلي / النهاري">🌙</button>
             </div>
@@ -397,8 +402,9 @@
     <script>
         const IMAGES_PATH = "./images/"; 
         
-        // المنيو الخاص بك مع أسماء الصور الإنجليزية
+        // المنيو المحدث بالكامل
         const hardcodedMenuData = [
+            // المشويات
             { id: "m1", category: "المشويات", name: "كباب ضاني", desc: "أشهى كباب ضاني مشوي على الفحم", img: IMAGES_PATH+"kabab_dani.jpg", price: "300", variants: [{size: 'ربع', price: '300'}, {size: 'نص', price: '600'}, {size: 'كيلو', price: '1200'}] },
             { id: "m2", category: "المشويات", name: "ريش ضاني", desc: "ريش ضاني طرية ومشوية", img: IMAGES_PATH+"reesh_dani.jpg", price: "325", variants: [{size: 'ربع', price: '325'}, {size: 'نص', price: '650'}, {size: 'كيلو', price: '1300'}] },
             { id: "m3", category: "المشويات", name: "فتا ضاني", desc: "فتة لحم ضاني بالخل والثوم", img: IMAGES_PATH+"fatta_dani.jpg", price: "325", variants: [{size: 'ربع', price: '325'}, {size: 'نص', price: '650'}, {size: 'كيلو', price: '1300'}] },
@@ -410,7 +416,7 @@
             { id: "m9", category: "المشويات", name: "كفتة ميكس", desc: "كفتة ميكس لحمة وفراخ", img: IMAGES_PATH+"kofta_mix.jpg", price: "160", variants: [{size: 'ربع', price: '160'}, {size: 'نص', price: '300'}, {size: 'كيلو', price: '600'}] },
             { id: "m10", category: "المشويات", name: "سجق ميكس", desc: "سجق بلدي مشوي", img: IMAGES_PATH+"sogo2_mix.jpg", price: "180", variants: [{size: 'ربع', price: '180'}, {size: 'نص', price: '380'}, {size: 'كيلو', price: '720'}] },
             { id: "m11", category: "المشويات", name: "طرب كندوز", desc: "طرب لحم كندوز", img: IMAGES_PATH+"tarb_kandooz.jpg", price: "200", variants: [{size: 'ربع', price: '200'}, {size: 'نص', price: '400'}, {size: 'كيلو', price: '800'}] },
-            { id: "m12", category: "المشويات", name: "مواضيع و كلاوي", desc: "مواضيع وكلاوي مشوية", img: IMAGES_PATH+"mawadee_kalawy.jpg", price: "225", variants: [{size: 'ربع', price: '225'}, {size: 'نص', price: '450'}, {size: 'كيلو', price: '900'}] },
+            { id: "m12", category: "المشويات", name: "مخاصي وكلاوي", desc: "مخاصي وكلاوي مشوية", img: IMAGES_PATH+"makhasy_kalawy.jpg", price: "225", variants: [{size: 'ربع', price: '225'}, {size: 'نص', price: '450'}, {size: 'كيلو', price: '900'}] },
             { id: "m13", category: "المشويات", name: "كبدة ضاني", desc: "كبدة ضاني مشوية", img: IMAGES_PATH+"kebda_dani.jpg", price: "180", variants: [{size: 'ربع', price: '180'}, {size: 'نص', price: '360'}, {size: 'كيلو', price: '720'}] },
             { id: "m14", category: "المشويات", name: "ورقة ضاني بالفتة", desc: "ورقة محشي بالفتة واللحمة", img: IMAGES_PATH+"wara2_fatta.jpg", price: "400", variants: null },
             { id: "m15", category: "المشويات", name: "حمام محشي", desc: "حمام محشي بالأرز", img: IMAGES_PATH+"hamam_mahshi.jpg", price: "230", variants: null },
@@ -418,25 +424,29 @@
             { id: "m17", category: "المشويات", name: "كفتة وطرب", desc: "طبق كفتة وطرب", img: IMAGES_PATH+"kofta_tarb.jpg", price: "165", variants: [{size: 'ربع', price: '165'}, {size: 'نص', price: '330'}, {size: 'كيلو', price: '660'}] },
             { id: "m18", category: "المشويات", name: "فراخ مشوية", desc: "فراخ مشوية على الفحم", img: IMAGES_PATH+"farakh_mashwi.jpg", price: "95", variants: [{size: 'ربع', price: '95'}, {size: 'نص', price: '160'}, {size: 'فرخة', price: '320'}] },
             
+            // الطواجن
             { id: "t1", category: "الطواجن", name: "طاجن بامية باللحمة", desc: "طاجن بامية باللحمة", img: IMAGES_PATH+"tagen_bamia.jpg", price: "290", variants: null },
             { id: "t2", category: "الطواجن", name: "طاجن لحمة بالبصل", desc: "طاجن لحمة بالبصل", img: IMAGES_PATH+"tagen_lahma_basal.jpg", price: "290", variants: null },
             { id: "t3", category: "الطواجن", name: "طاجن ورق عنب بالكوارع", desc: "طاجن ورق عنب بالكوارع", img: IMAGES_PATH+"tagen_wara2_3enab.jpg", price: "310", variants: null },
             { id: "t4", category: "الطواجن", name: "طاجن لحمة بالبطاطس", desc: "طاجن لحمة بالبطاطس", img: IMAGES_PATH+"tagen_lahma_batates.jpg", price: "310", variants: null },
             { id: "t5", category: "الطواجن", name: "طاجن عكاوي", desc: "طاجن عكاوي", img: IMAGES_PATH+"tagen_3akawy.jpg", price: "310", variants: null },
 
-            { id: "o1", category: "العزائم", name: "صنية عزومة العيلة", desc: "تشكيلة مشويات ضاني وكندوز وفراخ وحمام", img: IMAGES_PATH+"sanya_3azoma_ela.jpg", price: "2485", variants: null },
-            { id: "o2", category: "العزائم", name: "صنية عزومة الاصحاب", desc: "تشكيلة مشويات كفتة وطرب وحمام وكبدة", img: IMAGES_PATH+"sanya_3azoma_ashab.jpg", price: "2765", variants: null },
-            { id: "o3", category: "العزائم", name: "صنية أبو حمادة", desc: "تشكيلة كفتة وطرب وشيش وكبدة", img: IMAGES_PATH+"sanya_abo_hamada.jpg", price: "2280", variants: null },
-            { id: "o4", category: "العزائم", name: "صنية أبو السيد", desc: "تشكيلة كفتة وطرب وسجق وحمام", img: IMAGES_PATH+"sanya_abo_elsayed.jpg", price: "2180", variants: null },
-            { id: "o5", category: "العزائم", name: "صنية أبو خليل", desc: "حمام وكفتة ومشكل وطواجن", img: IMAGES_PATH+"sanya_abo_khalil.jpg", price: "3300", variants: null },
-            { id: "o6", category: "العزائم", name: "صنية أبو المعلم", desc: "كفتة وطرب وشيش وحمام", img: IMAGES_PATH+"sanya_abo_elmo3alem.jpg", price: "2730", variants: null },
-            { id: "o7", category: "العزائم", name: "طبق الكبير", desc: "طبق مشكل كبير", img: IMAGES_PATH+"taba2_elkebeer.jpg", price: "2915", variants: null },
-            { id: "o8", category: "العزائم", name: "طبق الديناميت", desc: "طبق مشويات حار", img: IMAGES_PATH+"taba2_eldynamite.jpg", price: "1320", variants: null },
-            { id: "o9", category: "العزائم", name: "طبق الشلة", desc: "طبق مشويات متنوع", img: IMAGES_PATH+"taba2_elshela.jpg", price: "1940", variants: null },
-            { id: "o10", category: "العزائم", name: "طبق بلطجية", desc: "طبق مشويات ضخم", img: IMAGES_PATH+"taba2_baltagya.jpg", price: "1335", variants: null },
-            { id: "o11", category: "العزائم", name: "طبق علمهم", desc: "طبق مشويات مميز", img: IMAGES_PATH+"taba2_3alemhom.jpg", price: "1340", variants: null },
-            { id: "o12", category: "العزائم", name: "طبق بلطجية (كبير)", desc: "طبق مشويات كبير جداً", img: IMAGES_PATH+"taba2_baltagya_kebeer.jpg", price: "1235", variants: null },
+            // العزائم (معدلة بالتفصيل)
+            { id: "o1", category: "العزائم", name: "صنية عزومة العيلة", desc: "ربع ضاني + ربع كباب + ربع طرب + ربع كفتة + ربع سجق + ميكس + 2 حمام + 2 سمان + 2 ممبار + أرز", img: IMAGES_PATH+"sanya_3azoma_ela.jpg", price: "2485", variants: null },
+            { id: "o2", category: "العزائم", name: "صنية عزومة الاصحاب", desc: "نص كباب + نص طرب + نص فتة + ربع سجق + ميكس + ربع طرب + 2 حمام + أرز", img: IMAGES_PATH+"sanya_3azoma_ashab.jpg", price: "2765", variants: null },
+            { id: "o3", category: "العزائم", name: "صنية أبو حمادة", desc: "نص كفتة + نص طرب + نص كباب + نص شيش + ممبار + أرز", img: IMAGES_PATH+"sanya_abo_hamada.jpg", price: "2280", variants: null },
+            { id: "o4", category: "العزائم", name: "صنية أبو السيد", desc: "نص كفتة + نص كباب + 2 حمام + نص سجق + أرز", img: IMAGES_PATH+"sanya_abo_elsayed.jpg", price: "2180", variants: null },
+            { id: "o5", category: "العزائم", name: "صنية أبو خليل", desc: "ربع ضاني + ربع كفتة + 2 حمام + 2 سمان + كيلو مشكل + نص طواجن + أرز", img: IMAGES_PATH+"sanya_abo_khalil.jpg", price: "3300", variants: null },
+            { id: "o6", category: "العزائم", name: "صنية أبو المعلم", desc: "ربع كفتة + نص طرب + نص سجق + نص شيش + نص حمام + أرز", img: IMAGES_PATH+"sanya_abo_elmo3alem.jpg", price: "2730", variants: null },
+            { id: "o7", category: "العزائم", name: "طبق الكبير", desc: "كيلو كفتة + ربع كبدة + نص شيش + نص كندوز + نص نيفة ضاني + أرز", img: IMAGES_PATH+"taba2_elkebeer.jpg", price: "2915", variants: null },
+            { id: "o8", category: "العزائم", name: "طبق الديناميت", desc: "ربع شيش + ربع طرب + ربع كبدة + ربع سجق + أرز", img: IMAGES_PATH+"taba2_eldynamite.jpg", price: "1320", variants: null },
+            { id: "o9", category: "العزائم", name: "طبق الشلة", desc: "ربع مشكل + ربع سجق + ربع طرب + ربع مخاصي + أرز + بالطاطم", img: IMAGES_PATH+"taba2_elshela.jpg", price: "1940", variants: null },
+            { id: "o10", category: "العزائم", name: "طبق بلطجية", desc: "نص كبدة + ربع كفتة + ربع طرب + نص مخاصي + ربع سجق + أرز + بالطاطم", img: IMAGES_PATH+"taba2_baltagya.jpg", price: "1335", variants: null },
+            { id: "o11", category: "العزائم", name: "طبق علمهم", desc: "نص كفتة + ربع سجق + نص مخاصي + ربع طرب + نص حمام + أرز", img: IMAGES_PATH+"taba2_3alemhom.jpg", price: "1340", variants: null },
+            { id: "o12", category: "العزائم", name: "طبق ربع", desc: "ربع سجق + ربع طرب + ربع كبدة + ربع مخاصي + أرز", img: IMAGES_PATH+"taba2_rob3.jpg", price: "1235", variants: null },
+            { id: "o13", category: "العزائم", name: "طبق نص", desc: "ربع سجق + ربع كفتة + ميكس + حمام + سمان + أرز", img: IMAGES_PATH+"taba2_nos.jpg", price: "1115", variants: null },
 
+            // المقبلات
             { id: "a1", category: "المقبلات", name: "از البيانخة", desc: "باذنجان مقلي", img: IMAGES_PATH+"az_elbanankha.jpg", price: "40", variants: null },
             { id: "a2", category: "المقبلات", name: "از البيانخة والقوانص", desc: "باذنجان وقوانص", img: IMAGES_PATH+"az_banankha_awans.jpg", price: "70", variants: null },
             { id: "a3", category: "المقبلات", name: "از البطيخة", desc: "بطيخ مخلل", img: IMAGES_PATH+"az_elbateekha.jpg", price: "110", variants: null },
@@ -448,29 +458,36 @@
             { id: "a9", category: "المقبلات", name: "شورية باللحمة", desc: "شوربة لحم", img: IMAGES_PATH+"shorba_lahma.jpg", price: "100", variants: null },
             { id: "a10", category: "المقبلات", name: "كوارع", desc: "كوارع مطبوخة", img: IMAGES_PATH+"kaware3.jpg", price: "130", variants: null },
             { id: "a11", category: "المقبلات", name: "ملوخية", desc: "ملوخية باللحمة", img: IMAGES_PATH+"molokheya.jpg", price: "40", variants: null },
+            { id: "a12", category: "المقبلات", name: "بامية", desc: "بامية", img: IMAGES_PATH+"bamia.jpg", price: "60", variants: null },
+            { id: "a13", category: "المقبلات", name: "ورق عنب + سمبوسك", desc: "ورق عنب وسمبوسك", img: IMAGES_PATH+"wara2_3enab_samboska.jpg", price: "70", variants: null },
+            { id: "a14", category: "المقبلات", name: "كوارع (طبق)", desc: "كوارع", img: IMAGES_PATH+"kaware3_plate.jpg", price: "180", variants: null },
 
-            { id: "w1", category: "الوجبات", name: "ربع فراخة + طرب + رز", desc: "وجبة متكاملة", img: IMAGES_PATH+"wagba_farakh_tarb.jpg", price: "210", variants: null },
-            { id: "w2", category: "الوجبات", name: "ربع فراخ + نص كفتة كندوز + رز + بسلة", desc: "وجبة مشبعة", img: IMAGES_PATH+"wagba_farakh_kofta.jpg", price: "185", variants: null },
-            { id: "w3", category: "الوجبات", name: "ربع فراخ + رز + سلطة", desc: "وجبة خفيفة", img: IMAGES_PATH+"wagba_farakh_salta.jpg", price: "180", variants: null },
-            { id: "w4", category: "الوجبات", name: "نص كفتة + سلطة", desc: "نصف كيلو كفتة مع سلطة", img: IMAGES_PATH+"wagba_kofta_salta.jpg", price: "130", variants: null },
+            // الوجبات
+            { id: "w1", category: "الوجبات", name: "ربع فراخة + طرب + رز", desc: "ربع فراخة + طرب + رز", img: IMAGES_PATH+"wagba_farakh_tarb.jpg", price: "210", variants: null },
+            { id: "w2", category: "الوجبات", name: "ربع فراخ + نص كفتة كندوز + رز + بسلة", desc: "ربع فراخ + نص كفتة كندوز + رز + بسلة", img: IMAGES_PATH+"wagba_farakh_kofta.jpg", price: "185", variants: null },
+            { id: "w3", category: "الوجبات", name: "ربع فراخ + رز + سلطة", desc: "ربع فراخ + رز + سلطة", img: IMAGES_PATH+"wagba_farakh_salta.jpg", price: "180", variants: null },
+            { id: "w4", category: "الوجبات", name: "نص كفتة + سلطة", desc: "نص كفتة + سلطة", img: IMAGES_PATH+"wagba_kofta_salta.jpg", price: "130", variants: null },
 
+            // الجريل
             { id: "g1", category: "الجريل", name: "ورقة كبدة", desc: "ورقة كبدة مشوية", img: IMAGES_PATH+"wara2_kebda.jpg", price: "210", variants: null },
             { id: "g2", category: "الجريل", name: "ورقة مخاصي وكلوي", desc: "ورقة مخاصي وكلوي", img: IMAGES_PATH+"wara2_makhasy.jpg", price: "260", variants: null },
             { id: "g3", category: "الجريل", name: "ورقة سجق", desc: "ورقة سجق مشوي", img: IMAGES_PATH+"wara2_sogo2.jpg", price: "210", variants: null },
             { id: "g4", category: "الجريل", name: "ورقة لحمة شرائح", desc: "ورقة شرائح لحم", img: IMAGES_PATH+"wara2_lahma.jpg", price: "275", variants: null },
 
+            // الحواوشي
             { id: "h1", category: "الحواوشي", name: "حواوشي كندوز", desc: "حواوشي لحم كندوز", img: IMAGES_PATH+"hawawshi_kandooz.jpg", price: "80", variants: null },
             { id: "h2", category: "الحواوشي", name: "حواوشي ميكس", desc: "حواوشي ميكس", img: IMAGES_PATH+"hawawshi_mix.jpg", price: "110", variants: null },
             { id: "h3", category: "الحواوشي", name: "حواوشي ضاني", desc: "حواوشي لحم ضاني", img: IMAGES_PATH+"hawawshi_dani.jpg", price: "120", variants: null },
             { id: "h4", category: "الحواوشي", name: "حواوشي مخاصي", desc: "حواوشي مخاصي", img: IMAGES_PATH+"hawawshi_makhasy.jpg", price: "160", variants: null },
             { id: "h5", category: "الحواوشي", name: "حواوشي سجق", desc: "حواوشي سجق", img: IMAGES_PATH+"hawawshi_sogo2.jpg", price: "135", variants: null },
 
+            // سلطات
             { id: "s1", category: "سلطات", name: "سلطة خضراء", desc: "سلطة خضراء طازجة", img: IMAGES_PATH+"salata_khadra.jpg", price: "20", variants: null },
             { id: "s2", category: "سلطات", name: "سلطة طحينة", desc: "طحينة", img: IMAGES_PATH+"salata_tehina.jpg", price: "20", variants: null },
-            { id: "s3", category: "سلطات", name: "سلطة بابا غنوج", desc: "بابا غنوج", img: IMAGES_PATH+"salata_baba_ghanoug.jpg", price: "20", variants: null },
+            { id: "s3", category: "سلطات", name: "سلطة بابا غنوج", desc: "بابا غنوج", img: IMAGES_PATH+"salata_baba_ghanoug.jpg", price: "10", variants: null },
             { id: "s4", category: "سلطات", name: "سلطة خيار", desc: "خيار بالزبادي", img: IMAGES_PATH+"salata_khyar.jpg", price: "10", variants: null },
             { id: "s5", category: "سلطات", name: "مخلل بالجزر", desc: "مخلل", img: IMAGES_PATH+"mokhalel_gazar.jpg", price: "10", variants: null },
-            { id: "s6", category: "سلطات", name: "نتفين وخلال", desc: "مخلل مشكل", img: IMAGES_PATH+"natfeen_w_khelal.jpg", price: "20", variants: null }
+            { id: "s6", category: "سلطات", name: "بتنجان مخلل", desc: "بتنجان مخلل", img: IMAGES_PATH+"betengan_mokhalel.jpg", price: "20", variants: null }
         ];
 
         let menuData = [...hardcodedMenuData];
