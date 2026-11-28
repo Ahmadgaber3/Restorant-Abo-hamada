@@ -4,12 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>كبابجي أبو علاء | المنيو الرسمي</title>
-    
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#5D4037">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <link rel="apple-touch-icon" href="images/logooo.png">
-    
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     
     <style>
@@ -19,19 +17,16 @@
             --card-shadow: rgba(93, 64, 55, 0.08); --border-color: #E0D5D2;
             --price-bg: #5D4037; --price-text: #ffffff;
         }
-
         body.dark-mode {
             --bg: #1A1514; --main-text: #F5F5DC; --desc-text: #BCAAA4; --accent: #A1887F; 
             --yellow-gold: #D7CCC8; --white: #2D2321; --header-bg: #2D2321;
             --card-shadow: rgba(0, 0, 0, 0.4); --border-color: #4E342E;
             --price-bg: #A1887F; --price-text: #1A1514;
         }
-
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent; }
-        
         body { background-color: var(--bg); color: var(--main-text); line-height: 1.6; overflow-x: hidden; padding-bottom: 30px; }
 
-        /* شاشة البداية */
+        /* شاشة البداية والعداد */
         #splash-screen {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background-image: radial-gradient(circle, rgba(93, 64, 55, 0.15) 0%, rgba(0, 0, 0, 0.1) 100%), url('images/splash-bg.jpg');
@@ -39,10 +34,9 @@
             z-index: 9999; display: flex; justify-content: center; align-items: flex-end;
             padding: 0 20px 190px 20px; transition: 0.5s ease-out; filter: brightness(105%) contrast(100%);
         }
-        
         .loader-content { text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; max-width: 360px; padding: 0 15px; }
         .loading-bar { width: 100%; max-width: 260px; height: 8px; background: rgba(0, 0, 0, 0.15); margin: 0 auto 15px auto; border-radius: 10px; overflow: hidden; position: relative; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); }
-        .loading-bar span { display: block; width: 0%; height: 100%; background: var(--accent); border-radius: 10px; transition: width 0.03s linear; }
+        .loading-bar span { display: block; width: 0%; height: 100%; background: var(--accent); border-radius: 10px; transition: width 0.04s linear; }
         .creative-counter { font-size: 1.2rem; font-weight: 900; color: #ffffff; background: rgba(62, 39, 35, 0.85); padding: 10px 24px; border-radius: 35px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3); border: 1.5px solid rgba(255, 255, 255, 0.4); }
         .creative-counter span { color: #D7CCC8; font-variant-numeric: tabular-nums; font-size: 1.25rem; }
         .splash-hidden { transform: translateY(-100%); opacity: 0; pointer-events: none; }
@@ -80,7 +74,7 @@
         .food-name { font-weight: 800; font-size: 1rem; color: var(--main-text); margin-bottom: 4px; line-height: 1.2; }
         .food-desc { font-size: 0.7rem; color: var(--desc-text); line-height: 1.3; }
         
-        /* السعر على الشمال */
+        /* السعر */
         .price-side { display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--price-bg); padding: 8px 12px; border-radius: 12px; min-width: 80px; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
         .price-val { font-size: 1.15rem; font-weight: 900; color: var(--price-text); line-height: 1.1; }
         .price-curr { font-size: 0.65rem; font-weight: 700; color: var(--price-text); opacity: 0.9; margin-top: 2px; }
@@ -145,14 +139,11 @@
         .pass-form button { width: 100%; padding: 14px; border-radius: 14px; border: none; background: var(--accent); color: white; font-weight: 800; cursor: pointer; }
         .current-logged-branch-badge { background: rgba(93, 64, 55, 0.12); color: var(--accent); border: 1.5px solid var(--accent); border-radius: 12px; padding: 8px 12px; font-size: 0.85rem; font-weight: 800; margin-bottom: 14px; display: flex; align-items: center; justify-content: center; }
         
-        /* شاشة التحميل والخطأ */
+        /* شاشة الخطأ */
         .status-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 50px 20px; text-align: center; height: 50vh; }
         .status-screen h3 { color: var(--main-text); font-size: 1.2rem; margin-bottom: 15px; }
         .status-screen p { color: var(--desc-text); font-size: 0.9rem; margin-bottom: 20px; }
         .retry-btn { background: var(--accent); color: white; border: none; padding: 12px 30px; border-radius: 12px; font-weight: 800; font-size: 1rem; cursor: pointer; box-shadow: 0 4px 12px rgba(93, 64, 55, 0.25); }
-        
-        .spinner { width: 40px; height: 40px; border: 4px solid var(--border-color); border-top-color: var(--accent); border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 15px; }
-        @keyframes spin { to { transform: rotate(360deg); } }
     </style>
 </head>
 <body>
@@ -169,11 +160,9 @@
             <div class="header-right-actions">
                 <button class="admin-trigger-btn" onclick="openAdminPanel()" title="لوحة التحكم">⚙️</button>
             </div>
-            
             <div class="header-logo-container">
                 <img src="images/logooo.png" class="header-logo" alt="لوجو كبابجي أبو علاء" onerror="this.src='https://placehold.co/150x150/5D4037/FFF?text=Logo'">
             </div>
-
             <div class="header-left-actions">
                 <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn" title="الوضع الليلي / النهاري">🌙</button>
             </div>
@@ -196,7 +185,6 @@
                 <h3>⚙️ واجهة الإدارة والتحكم</h3>
                 <button class="admin-close" onclick="closeAdminPanel()">✕</button>
             </div>
-            
             <div id="adminAuthView">
                 <div class="pass-form">
                     <div style="background: rgba(93, 64, 55, 0.08); border: 1.5px solid var(--accent); border-radius: 14px; padding: 10px; margin-bottom: 15px; font-weight: 800; font-size: 0.9rem; text-align: center; color: var(--accent);">
@@ -207,23 +195,20 @@
                     <button onclick="verifyAdminPassword()">دخول لوحة التحكم</button>
                 </div>
             </div>
-
             <div id="adminDashboardView" style="display: none;">
                 <div class="current-logged-branch-badge">
-                    <span>📍 لوحة تحكم المطعم</span>
+                    <span>📍 لوحة تحكم المطعم (محلياً)</span>
                 </div>
-
                 <div class="admin-cards-grid">
                     <div class="admin-nav-card" onclick="openFloatingModal('statusModal')">
                         <div class="card-avatar-box orange-bg">📦</div>
                         <div class="card-title">إدارة الأصناف</div>
-                        <div class="card-subtitle">تشغيل وإيقاف الوجبات بالمطعم (متوفر/غير متوفر)</div>
+                        <div class="card-subtitle">تشغيل وإيقاف الوجبات (يُحفظ في هذا الجهاز)</div>
                     </div>
-
                     <div class="admin-nav-card" onclick="openFloatingModal('contactsModal')">
                         <div class="card-avatar-box green-bg">📞</div>
                         <div class="card-title">أرقام المطعم</div>
-                        <div class="card-subtitle">تعديل أرقام الهواتف والشكاوى في الفوتر</div>
+                        <div class="card-subtitle">تعديل أرقام الهواتف في الفوتر (محلياً)</div>
                     </div>
                 </div>
             </div>
@@ -236,14 +221,7 @@
                 <h4>📞 التحكم في أرقام المطعم</h4>
                 <button class="admin-close" onclick="closeFloatingModal('contactsModal')">✕</button>
             </div>
-            
             <div style="background: rgba(93, 64, 55, 0.08); border: 1.5px solid var(--accent); border-radius: 16px; padding: 12px; margin-bottom: 14px;">
-                <div style="font-weight: 900; font-size: 0.98rem; color: var(--accent); margin-bottom: 10px;">🟢 بيانات المطعم:</div>
-                
-                <div class="admin-custom-input-group">
-                    <label>📱 رقم الحجز/الطلبات (واتساب):</label>
-                    <input type="tel" id="edit_order_phone" placeholder="01063014589">
-                </div>
                 <div class="admin-custom-input-group">
                     <label>📞 رقم الفوتر (1):</label>
                     <input type="tel" id="edit_display_phone1" placeholder="01555557033">
@@ -257,8 +235,7 @@
                     <input type="tel" id="edit_complaint_phone" placeholder="01063014589">
                 </div>
             </div>
-
-            <button class="admin-save-btn" onclick="saveContactsToFirebase()">💾 حفظ وتحديث الأرقام فوراً</button>
+            <button class="admin-save-btn" onclick="saveContactsLocally()">💾 حفظ الأرقام</button>
         </div>
     </div>
 
@@ -268,14 +245,9 @@
                 <h4>📦 إدارة وحالة الأصناف</h4>
                 <button class="admin-close" onclick="closeFloatingModal('statusModal')">✕</button>
             </div>
-            
-            <div style="background: rgba(93, 64, 55, 0.08); border: 1.5px solid var(--accent); border-radius: 14px; padding: 10px 14px; margin-bottom: 14px; font-weight: 800; font-size: 0.88rem; color: var(--accent); text-align: center;">
-                📍 إدارة أصناف المطعم
-            </div>
-
             <div class="admin-global-actions">
-                <button class="admin-action-btn btn-enable-all" onclick="setAllItemsStatus(true)">✅ تشغيل جميع الأصناف</button>
-                <button class="admin-action-btn btn-disable-all" onclick="setAllItemsStatus(false)">🛑 إيقاف جميع الأصناف</button>
+                <button class="admin-action-btn btn-enable-all" onclick="setAllItemsStatus(true)">✅ تشغيل الكل</button>
+                <button class="admin-action-btn btn-disable-all" onclick="setAllItemsStatus(false)">🛑 إيقاف الكل</button>
             </div>
             <div id="adminItemsList">جاري تحميل الأصناف...</div>
         </div>
@@ -283,9 +255,7 @@
 
     <footer class="restaurant-footer">
         <div class="branches-container" id="footerBranchesContainer"></div>
-
         <div class="complaints-container" id="footerComplaintsContainer" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px;"></div>
-
         <p class="footer-rights">جميع الحقوق محفوظة لـ كبابجي أبو علاء 2026 ©</p>
         <div class="dev-credit">
             Designed by eng / Ahmed Jaber
@@ -293,82 +263,62 @@
         </div>
     </footer>
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-        import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-
-        const firebaseConfig = {
-          apiKey: "AIzaSyDmfFQebI0F8z6_jyn-dqqXVKDjrWVzrV0",
-          authDomain: "dalaa-kersh.firebaseapp.com",
-          projectId: "dalaa-kersh",
-          storageBucket: "dalaa-kersh.firebasestorage.app",
-          messagingSenderId: "342388919338",
-          appId: "1:342388919338:web:bf1e0d4c3fb5b4c01ac753",
-        };
-
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
-        window.db = db;
-        window.firebaseModules = { doc, getDoc, setDoc, onSnapshot };
-        window.dispatchEvent(new Event('firebase-ready'));
-    </script>
-
     <script>
         // ⚠️ ضع لينك الشيت هنا ⚠️
         const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRkVSqzCPUr8TMA1VzSGXUjJ9OrGJDSpxIfcSqZgJNdlMpg-40QtSwzyDlkDJk19z5-fkA3d7IMvNOZ/pub?output=csv"; 
-
         const IMAGES_PATH = "./images/"; 
         const DEFAULT_IMG = "https://placehold.co/200x200/f5efeb/5d4037?text=Food";
         
         let menuData = [];
-        let itemStatusMap = {}; 
+        let itemStatusMap = JSON.parse(localStorage.getItem('kababgy_item_status')) || {}; 
         let currentActiveCategory = null;
-        let fetchInterval = null; 
 
-        let singleBranchData = { 
+        let singleBranchData = JSON.parse(localStorage.getItem('kababgy_contacts')) || { 
             id: 'kababgy_abu_alaa', 
             name: 'كبابجي أبو علاء', 
             address: 'شارع رين طابق الديابة - بولاق الدكرور', 
-            orderPhone: '201063014589', 
             displayPhone1: '01555557033', 
             displayPhone2: '01555557044',
             complaintPhone: '01063014589'
         };
 
-        // إخفاء شاشة البداية قسرياً بعد 3 ثواني
-        setTimeout(() => {
-            const splash = document.getElementById('splash-screen');
-            if (splash) {
-                splash.classList.add('splash-hidden');
-                setTimeout(() => splash.style.display = 'none', 500);
-            }
-        }, 3000);
+        // متغيرات التحكم في شاشة البداية (العداد 4 ثوانٍ)
+        let isDataReady = false;
+        let isTimerDone = false;
 
-        // عداد شاشة البداية
+        function hideSplashIfReady() {
+            if (isDataReady && isTimerDone) {
+                const splash = document.getElementById('splash-screen');
+                if (splash && !splash.classList.contains('splash-hidden')) {
+                    splash.classList.add('splash-hidden');
+                    setTimeout(() => splash.style.display = 'none', 500);
+                }
+            }
+        }
+
+        // 1. تشغيل العداد لمدة 4 ثوانٍ (4000 مللي ثانية)
         let count = 0;
         const counterEl = document.getElementById('loadPercentage');
         const barFill = document.getElementById('progressBarFill');
-        const interval = setInterval(() => {
-            count += 2;
-            if (count > 100) count = 100;
+        
+        // 100 خطوة * 40 مللي ثانية = 4000 مللي ثانية (4 ثواني بالضبط)
+        const timerInterval = setInterval(() => {
+            count++;
             if (counterEl) counterEl.innerText = count;
             if (barFill) barFill.style.width = count + '%';
-        }, 50);
+            
+            if (count >= 100) {
+                clearInterval(timerInterval);
+                isTimerDone = true;
+                hideSplashIfReady(); // لو البيانات جاهزة، اقفل الشاشة
+            }
+        }, 40);
 
-        function toggleTheme() {
-            document.body.classList.toggle('dark-mode');
-            document.getElementById('themeBtn').innerText = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
-        }
-
-        // دالة قوية جداً لقراءة ملفات الـ CSV بدون مشاكل
+        // دالة قراءة CSV
         function parseCSV(text) {
-            let result = [];
-            let row = [];
-            let current = '';
-            let inQuotes = false;
+            let result = [], row = [], current = '', inQuotes = false;
             for (let i = 0; i < text.length; i++) {
-                let char = text[i];
-                let nextChar = text[i+1];
+                let char = text[i], nextChar = text[i+1];
                 if (char === '"') {
                     if (inQuotes && nextChar === '"') { current += '"'; i++; } else { inQuotes = !inQuotes; }
                 } else if (char === ',' && !inQuotes) {
@@ -383,32 +333,21 @@
             return result;
         }
 
-        async function loadMenu(isFirstLoad = true) {
-            const listEl = document.getElementById('menuList');
-            if (isFirstLoad) {
-                listEl.innerHTML = `<div class="status-screen"><div class="spinner"></div><h3>جاري تحميل المنيو...</h3></div>`;
-            }
+        // 2. محاولة التحميل الفوري من الكاش (يحدث في أجزاء من الثانية)
+        const cachedMenu = localStorage.getItem('kababgy_menu');
+        if (cachedMenu) {
+            menuData = JSON.parse(cachedMenu);
+            renderNav();
+            renderFooter();
+            isDataReady = true; // البيانات جاهزة، ننتظر العداد فقط
+        }
 
-            // استخدام AbortController مع مهلة أطول (15 ثانية) لتفادي مشاكل الشبكة
-            const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), 15000); 
-
+        // 3. جلب التحديثات من جوجل في الخلفية (أثناء عمل العداد)
+        async function fetchMenuFromSheet() {
             try {
-                // محاولة 1: الاتصال المباشر
-                const url = GOOGLE_SHEET_CSV_URL + "&t=" + new Date().getTime(); 
-                let response;
-                try {
-                    response = await fetch(url, { signal: controller.signal });
-                } catch (directError) {
-                    console.warn("الاتصال المباشر فشل، جاري تجربة السيرفر الوسيط...");
-                    // محاولة 2: استخدام CORS Proxy في حال فشل الاتصال المباشر
-                    const proxyUrl = "https://api.allorigins.win/raw?url=" + encodeURIComponent(url);
-                    response = await fetch(proxyUrl, { signal: controller.signal });
-                }
-                
-                clearTimeout(timeoutId);
-                
-                if (!response.ok) throw new Error("فشل الاتصال بالشيت");
+                const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(GOOGLE_SHEET_CSV_URL)}`;
+                const response = await fetch(proxyUrl);
+                if (!response.ok) throw new Error("فشل الاتصال");
                 
                 const text = await response.text();
                 const rows = parseCSV(text);
@@ -444,33 +383,24 @@
 
                 if (newItems.length > 0) {
                     menuData = newItems;
-                    localStorage.setItem('kababgy_menu', JSON.stringify(menuData)); // حفظ كاش
+                    localStorage.setItem('kababgy_menu', JSON.stringify(menuData));
                     renderNav();
-                } else {
-                    throw new Error("الشيت فاضي أو الأعمدة ناقصة");
+                    renderFooter();
                 }
-
             } catch (error) {
-                console.error("خطأ في التحميل:", error);
-                // لو فشل، جرب الكاش
-                const cached = localStorage.getItem('kababgy_menu');
-                if (cached) {
-                    menuData = JSON.parse(cached);
-                    renderNav();
-                } else {
-                    listEl.innerHTML = `
+                console.error("خطأ في التحديث الخلفي:", error);
+                if (menuData.length === 0) {
+                    document.getElementById('menuList').innerHTML = `
                         <div class="status-screen">
                             <h3 style="color: #d32f2f;">عذراً، تعذر تحميل المنيو</h3>
-                            <p>تأكد من اتصالك بالإنترنت أو من صحة لينك الشيت.</p>
-                            <button class="retry-btn" onclick="loadMenu(true)">🔄 إعادة المحاولة</button>
+                            <p>تأكد من اتصالك بالإنترنت.</p>
+                            <button class="retry-btn" onclick="location.reload()">🔄 إعادة المحاولة</button>
                         </div>
                     `;
                 }
-            }
-
-            if (isFirstLoad) {
-                if(fetchInterval) clearInterval(fetchInterval);
-                fetchInterval = setInterval(() => loadMenu(false), 60000); // تحديث صامت كل دقيقة
+            } finally {
+                isDataReady = true; // في كل الأحوال (نجاح أو فشل)، نعتبر التحميل انتهى
+                hideSplashIfReady();
             }
         }
 
@@ -504,7 +434,7 @@
                 }
             });
             
-            document.getElementById('menuList').innerHTML = menuData.filter(i => i.category === cat).map((item, idx) => {
+            document.getElementById('menuList').innerHTML = menuData.filter(i => i.category === cat).map((item) => {
                 let isEnabled = itemStatusMap[item.name] !== false;
                 let disabledClass = isEnabled ? '' : 'disabled-item';
 
@@ -544,28 +474,6 @@
             }).join('');
         }
 
-        function listenToBranchMenuStatus() {
-            const { doc, onSnapshot } = window.firebaseModules;
-            onSnapshot(doc(window.db, "menu_status", singleBranchData.id), (docSnap) => {
-                itemStatusMap = docSnap.exists() ? docSnap.data() : {};
-                if (menuData.length > 0 && currentActiveCategory) filterCat(currentActiveCategory);
-            });
-        }
-
-        function listenToContactsSettings() {
-            const { doc, onSnapshot } = window.firebaseModules;
-            onSnapshot(doc(window.db, "settings", "contacts"), (docSnap) => {
-                if (docSnap.exists() && docSnap.data().branches) {
-                    const b = docSnap.data().branches[0];
-                    singleBranchData.orderPhone = b.orderPhone || singleBranchData.orderPhone;
-                    singleBranchData.displayPhone1 = b.displayPhone1 || singleBranchData.displayPhone1;
-                    singleBranchData.displayPhone2 = b.displayPhone2 || singleBranchData.displayPhone2;
-                    singleBranchData.complaintPhone = b.complaintPhone || singleBranchData.complaintPhone;
-                }
-                renderFooter();
-            });
-        }
-
         function renderFooter() {
             document.getElementById('footerBranchesContainer').innerHTML = `
                 <div class="branch-item">
@@ -581,14 +489,12 @@
             `;
         }
 
-        window.addEventListener('firebase-ready', () => {
-            listenToBranchMenuStatus();
-            listenToContactsSettings();
-            renderFooter();
-            loadMenu(true);
-        });
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            document.getElementById('themeBtn').innerText = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+        }
 
-        // --- دوال لوحة التحكم ---
+        // --- دوال لوحة التحكم (محلياً) ---
         function openAdminPanel() {
             document.getElementById('adminPassInput').value = '';
             document.getElementById('adminAuthView').style.display = 'block';
@@ -601,9 +507,8 @@
             const modal = document.getElementById(modalId);
             if (modal) {
                 modal.style.display = 'flex';
-                if (modalId === 'statusModal') fetchAdminBranchItems();
+                if (modalId === 'statusModal') renderAdminItemsList();
                 if (modalId === 'contactsModal') {
-                    document.getElementById('edit_order_phone').value = singleBranchData.orderPhone.replace(/^20/, '0');
                     document.getElementById('edit_display_phone1').value = singleBranchData.displayPhone1;
                     document.getElementById('edit_display_phone2').value = singleBranchData.displayPhone2;
                     document.getElementById('edit_complaint_phone').value = singleBranchData.complaintPhone;
@@ -615,57 +520,31 @@
             if (modal) modal.style.display = 'none';
         }
 
-        async function verifyAdminPassword() {
+        function verifyAdminPassword() {
             const inputPass = document.getElementById('adminPassInput').value.trim();
-            if (!inputPass) return alert("أدخل كلمة المرور");
-            try {
-                const { doc, getDoc } = window.firebaseModules;
-                const passDoc = await getDoc(doc(window.db, "settings", "password"));
-                const correctPass = passDoc.exists() ? String(passDoc.data().value).trim() : "1234";
-                
-                if (inputPass === correctPass) {
-                    document.getElementById('adminAuthView').style.display = 'none';
-                    document.getElementById('adminDashboardView').style.display = 'block';
-                    fetchAdminBranchItems();
-                } else { alert("كلمة المرور غير صحيحة"); }
-            } catch (e) { alert("خطأ في الاتصال"); }
-        }
-
-        async function saveContactsToFirebase() {
-            const formatWaPhone = (p) => {
-                let pure = p.replace(/[^0-9]/g, '');
-                return pure.startsWith('0') ? '2' + pure : pure;
-            };
-            const updatedBranch = { 
-                id: singleBranchData.id, 
-                orderPhone: formatWaPhone(document.getElementById('edit_order_phone').value.trim()), 
-                displayPhone1: document.getElementById('edit_display_phone1').value.trim(),
-                displayPhone2: document.getElementById('edit_display_phone2').value.trim(),
-                complaintPhone: document.getElementById('edit_complaint_phone').value.trim()
-            };
-            try {
-                const { doc, setDoc } = window.firebaseModules;
-                await setDoc(doc(window.db, "settings", "contacts"), { branches: [updatedBranch] });
-                alert("✅ تم الحفظ بنجاح");
-                closeFloatingModal('contactsModal');
-            } catch (err) { alert("حدث خطأ أثناء الحفظ"); }
-        }
-
-        let adminBranchStatusMap = {};
-        async function fetchAdminBranchItems() {
-            const { doc, getDoc } = window.firebaseModules;
-            try {
-                const docSnap = await getDoc(doc(window.db, "menu_status", singleBranchData.id));
-                adminBranchStatusMap = docSnap.exists() ? docSnap.data() : {};
+            if (inputPass === "1234") { 
+                document.getElementById('adminAuthView').style.display = 'none';
+                document.getElementById('adminDashboardView').style.display = 'block';
                 renderAdminItemsList();
-            } catch (e) {}
+            } else { alert("كلمة المرور غير صحيحة"); }
+        }
+
+        function saveContactsLocally() {
+            singleBranchData.displayPhone1 = document.getElementById('edit_display_phone1').value.trim();
+            singleBranchData.displayPhone2 = document.getElementById('edit_display_phone2').value.trim();
+            singleBranchData.complaintPhone = document.getElementById('edit_complaint_phone').value.trim();
+            
+            localStorage.setItem('kababgy_contacts', JSON.stringify(singleBranchData));
+            renderFooter();
+            alert("✅ تم حفظ الأرقام بنجاح في هذا الجهاز");
+            closeFloatingModal('contactsModal');
         }
 
         function renderAdminItemsList() {
             const container = document.getElementById('adminItemsList');
             if (menuData.length === 0) return container.innerHTML = 'لا توجد أصناف محملة.';
             container.innerHTML = menuData.map(item => {
-                let isEnabled = adminBranchStatusMap[item.name] !== false;
+                let isEnabled = itemStatusMap[item.name] !== false;
                 return `
                 <div class="switch-row">
                     <span class="switch-label">${item.name}</span>
@@ -677,22 +556,22 @@
             }).join('');
         }
 
-        async function toggleItemStatus(itemName, status) {
-            adminBranchStatusMap[itemName] = status;
-            try {
-                const { doc, setDoc } = window.firebaseModules;
-                await setDoc(doc(window.db, "menu_status", singleBranchData.id), adminBranchStatusMap, { merge: true });
-            } catch (e) {}
+        function toggleItemStatus(itemName, status) {
+            itemStatusMap[itemName] = status;
+            localStorage.setItem('kababgy_item_status', JSON.stringify(itemStatusMap));
+            if (currentActiveCategory) filterCat(currentActiveCategory);
         }
 
-        async function setAllItemsStatus(status) {
-            menuData.forEach(item => { adminBranchStatusMap[item.name] = status; });
-            try {
-                const { doc, setDoc } = window.firebaseModules;
-                await setDoc(doc(window.db, "menu_status", singleBranchData.id), adminBranchStatusMap);
-                renderAdminItemsList();
-            } catch (e) {}
+        function setAllItemsStatus(status) {
+            menuData.forEach(item => { itemStatusMap[item.name] = status; });
+            localStorage.setItem('kababgy_item_status', JSON.stringify(itemStatusMap));
+            renderAdminItemsList();
+            if (currentActiveCategory) filterCat(currentActiveCategory);
         }
+
+        // --- بدء التشغيل ---
+        renderFooter(); // رسم الفوتر فوراً
+        fetchMenuFromSheet(); // جلب البيانات في الخلفية بينما العداد يعمل
     </script>
 </body>
 </html>
