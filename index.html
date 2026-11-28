@@ -335,7 +335,7 @@
             complaintPhone: '01063014589'
         };
 
-        // إخفاء شاشة البداية قسرياً بعد 3 ثواني مهما حصل
+        // إخفاء شاشة البداية قسرياً بعد 3 ثواني
         setTimeout(() => {
             const splash = document.getElementById('splash-screen');
             if (splash) {
@@ -389,13 +389,23 @@
                 listEl.innerHTML = `<div class="status-screen"><div class="spinner"></div><h3>جاري تحميل المنيو...</h3></div>`;
             }
 
-            // استخدام AbortController عشان لو جوجل اتأخر، نلغي الطلب ونستخدم الكاش
+            // استخدام AbortController مع مهلة أطول (15 ثانية) لتفادي مشاكل الشبكة
             const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), 5000); // 5 ثواني بالظبط
+            const timeoutId = setTimeout(() => controller.abort(), 15000); 
 
             try {
+                // محاولة 1: الاتصال المباشر
                 const url = GOOGLE_SHEET_CSV_URL + "&t=" + new Date().getTime(); 
-                const response = await fetch(url, { signal: controller.signal });
+                let response;
+                try {
+                    response = await fetch(url, { signal: controller.signal });
+                } catch (directError) {
+                    console.warn("الاتصال المباشر فشل، جاري تجربة السيرفر الوسيط...");
+                    // محاولة 2: استخدام CORS Proxy في حال فشل الاتصال المباشر
+                    const proxyUrl = "https://api.allorigins.win/raw?url=" + encodeURIComponent(url);
+                    response = await fetch(proxyUrl, { signal: controller.signal });
+                }
+                
                 clearTimeout(timeoutId);
                 
                 if (!response.ok) throw new Error("فشل الاتصال بالشيت");
@@ -422,10 +432,10 @@
 
                         newItems.push({
                             id: "item_" + i,
-                            category: cols[0] ? cols[0] : 'عام',
-                            name: cols[1] ? cols[1] : '',
-                            desc: cols[2] ? cols[2] : '',
-                            img: (cols[4] && cols[4] !== '-') ? IMAGES_PATH + cols[4] : DEFAULT_IMG,
+                            category: cols[0] ? cols[0].trim() : 'عام',
+                            name: cols[1] ? cols[1].trim() : '',
+                            desc: cols[2] ? cols[2].trim() : '',
+                            img: (cols[4] && cols[4] !== '-') ? IMAGES_PATH + cols[4].trim() : DEFAULT_IMG,
                             price: basePrice,
                             variants: variants
                         });
@@ -448,7 +458,6 @@
                     menuData = JSON.parse(cached);
                     renderNav();
                 } else {
-                    // مفيش نت ومفيش كاش
                     listEl.innerHTML = `
                         <div class="status-screen">
                             <h3 style="color: #d32f2f;">عذراً، تعذر تحميل المنيو</h3>
