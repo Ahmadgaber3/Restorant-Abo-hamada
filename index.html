@@ -282,7 +282,6 @@
             complaintPhone: '01063014589'
         };
 
-        // متغيرات التحكم في شاشة البداية (العداد 4 ثوانٍ)
         let isDataReady = false;
         let isTimerDone = false;
 
@@ -296,25 +295,21 @@
             }
         }
 
-        // 1. تشغيل العداد لمدة 4 ثوانٍ (4000 مللي ثانية)
+        // عداد 4 ثوانٍ
         let count = 0;
         const counterEl = document.getElementById('loadPercentage');
         const barFill = document.getElementById('progressBarFill');
-        
-        // 100 خطوة * 40 مللي ثانية = 4000 مللي ثانية (4 ثواني بالضبط)
         const timerInterval = setInterval(() => {
             count++;
             if (counterEl) counterEl.innerText = count;
             if (barFill) barFill.style.width = count + '%';
-            
             if (count >= 100) {
                 clearInterval(timerInterval);
                 isTimerDone = true;
-                hideSplashIfReady(); // لو البيانات جاهزة، اقفل الشاشة
+                hideSplashIfReady();
             }
         }, 40);
 
-        // دالة قراءة CSV
         function parseCSV(text) {
             let result = [], row = [], current = '', inQuotes = false;
             for (let i = 0; i < text.length; i++) {
@@ -333,75 +328,102 @@
             return result;
         }
 
-        // 2. محاولة التحميل الفوري من الكاش (يحدث في أجزاء من الثانية)
+        // التحميل الفوري من الكاش
         const cachedMenu = localStorage.getItem('kababgy_menu');
         if (cachedMenu) {
             menuData = JSON.parse(cachedMenu);
             renderNav();
             renderFooter();
-            isDataReady = true; // البيانات جاهزة، ننتظر العداد فقط
+            isDataReady = true;
         }
 
-        // 3. جلب التحديثات من جوجل في الخلفية (أثناء عمل العداد)
+        // ✅ الدالة المعدلة: استخدام cors.dev كوسيط أساسي و allorigins كاحتياطي
         async function fetchMenuFromSheet() {
-            try {
-                const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(GOOGLE_SHEET_CSV_URL)}`;
-                const response = await fetch(proxyUrl);
-                if (!response.ok) throw new Error("فشل الاتصال");
-                
-                const text = await response.text();
-                const rows = parseCSV(text);
-                
-                let newItems = [];
-                for (let i = 1; i < rows.length; i++) {
-                    const cols = rows[i];
-                    if (cols.length >= 4 && cols[1]) {
-                        let priceStr = cols[3] ? cols[3] : '0';
-                        let variants = null;
-                        let basePrice = priceStr;
+            const targetUrl = encodeURIComponent(GOOGLE_SHEET_CSV_URL);
+            
+            // الخيارات: cors.dev أولاً (أكثر استقراراً) ثم allorigins
+            const proxyEndpoints = [
+                `https://proxy.cors.dev/raw?url=${targetUrl}`,
+                `https://api.allorigins.win/raw?url=${targetUrl}`
+            ];
 
-                        if (priceStr.includes(':') || priceStr.includes('|')) {
-                            const parts = priceStr.split('|');
-                            variants = parts.map(part => {
-                                const [size, price] = part.split(':');
-                                return { size: size ? size.trim() : '', price: price ? price.trim() : '0' };
+            let success = false;
+
+            for (const proxyUrl of proxyEndpoints) {
+                try {
+                    console.log("محاولة الجلب عبر:", proxyUrl);
+                    const controller = new AbortController();
+                    const timeoutId = setTimeout(() => controller.abort(), 8000); // 8 ثوانٍ كحد أقصى لكل محاولة
+
+                    const response = await fetch(proxyUrl, { signal: controller.signal });
+                    clearTimeout(timeoutId);
+
+                    if (!response.ok) throw new Error(`فشل الوسيط (كود ${response.status})`);
+
+                    const text = await response.text();
+                    const rows = parseCSV(text);
+
+                    let newItems = [];
+                    for (let i = 1; i < rows.length; i++) {
+                        const cols = rows[i];
+                        if (cols.length >= 4 && cols[1]) {
+                            let priceStr = cols[3] ? cols[3] : '0';
+                            let variants = null;
+                            let basePrice = priceStr;
+
+                            if (priceStr.includes(':') || priceStr.includes('|')) {
+                                const parts = priceStr.split('|');
+                                variants = parts.map(part => {
+                                    const [size, price] = part.split(':');
+                                    return { size: size ? size.trim() : '', price: price ? price.trim() : '0' };
+                                });
+                                basePrice = variants[0].price;
+                            }
+
+                            newItems.push({
+                                id: "item_" + i,
+                                category: cols[0] ? cols[0].trim() : 'عام',
+                                name: cols[1] ? cols[1].trim() : '',
+                                desc: cols[2] ? cols[2].trim() : '',
+                                img: (cols[4] && cols[4] !== '-') ? IMAGES_PATH + cols[4].trim() : DEFAULT_IMG,
+                                price: basePrice,
+                                variants: variants
                             });
-                            basePrice = variants[0].price;
                         }
-
-                        newItems.push({
-                            id: "item_" + i,
-                            category: cols[0] ? cols[0].trim() : 'عام',
-                            name: cols[1] ? cols[1].trim() : '',
-                            desc: cols[2] ? cols[2].trim() : '',
-                            img: (cols[4] && cols[4] !== '-') ? IMAGES_PATH + cols[4].trim() : DEFAULT_IMG,
-                            price: basePrice,
-                            variants: variants
-                        });
                     }
-                }
 
-                if (newItems.length > 0) {
-                    menuData = newItems;
-                    localStorage.setItem('kababgy_menu', JSON.stringify(menuData));
-                    renderNav();
-                    renderFooter();
+                    if (newItems.length > 0) {
+                        menuData = newItems;
+                        localStorage.setItem('kababgy_menu', JSON.stringify(menuData));
+                        renderNav();
+                        renderFooter();
+                        success = true;
+                        break; // نجحنا، اخرج من الحلقة
+                    } else {
+                        throw new Error("البيانات فارغة أو تنسيقها غير صحيح");
+                    }
+
+                } catch (err) {
+                    console.warn("فشل الوسيط:", proxyUrl, err.message);
+                    // نكمل إلى الوسيط التالي
                 }
-            } catch (error) {
-                console.error("خطأ في التحديث الخلفي:", error);
+            }
+
+            if (!success) {
+                console.error("فشلت جميع محاولات جلب المنيو.");
                 if (menuData.length === 0) {
                     document.getElementById('menuList').innerHTML = `
                         <div class="status-screen">
                             <h3 style="color: #d32f2f;">عذراً، تعذر تحميل المنيو</h3>
-                            <p>تأكد من اتصالك بالإنترنت.</p>
+                            <p>تأكد من اتصالك بالإنترنت أو حاول تحديث الصفحة.</p>
                             <button class="retry-btn" onclick="location.reload()">🔄 إعادة المحاولة</button>
                         </div>
                     `;
                 }
-            } finally {
-                isDataReady = true; // في كل الأحوال (نجاح أو فشل)، نعتبر التحميل انتهى
-                hideSplashIfReady();
             }
+
+            isDataReady = true;
+            hideSplashIfReady();
         }
 
         function renderNav() {
@@ -494,7 +516,7 @@
             document.getElementById('themeBtn').innerText = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
         }
 
-        // --- دوال لوحة التحكم (محلياً) ---
+        // --- دوال لوحة التحكم ---
         function openAdminPanel() {
             document.getElementById('adminPassInput').value = '';
             document.getElementById('adminAuthView').style.display = 'block';
@@ -533,7 +555,6 @@
             singleBranchData.displayPhone1 = document.getElementById('edit_display_phone1').value.trim();
             singleBranchData.displayPhone2 = document.getElementById('edit_display_phone2').value.trim();
             singleBranchData.complaintPhone = document.getElementById('edit_complaint_phone').value.trim();
-            
             localStorage.setItem('kababgy_contacts', JSON.stringify(singleBranchData));
             renderFooter();
             alert("✅ تم حفظ الأرقام بنجاح في هذا الجهاز");
@@ -570,8 +591,8 @@
         }
 
         // --- بدء التشغيل ---
-        renderFooter(); // رسم الفوتر فوراً
-        fetchMenuFromSheet(); // جلب البيانات في الخلفية بينما العداد يعمل
+        renderFooter();
+        fetchMenuFromSheet();
     </script>
 </body>
 </html>
