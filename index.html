@@ -1,2400 +1,744 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>كبابجي أبو علاء | المنيو الرسمي</title>
-
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#5D4037">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="كبابجي أبو علاء">
-<link rel="apple-touch-icon" href="images/logooo.png">
-
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-
-<style>
-:root {
-    --bg:#FDFBF7;
-    --main-text:#3E2723;
-    --desc-text:#6D4C41;
-    --accent:#5D4037;
-    --yellow-gold:#8D6E63;
-    --white:#ffffff;
-    --header-bg:#ffffff;
-    --card-shadow:rgba(93,64,55,.08);
-    --border-color:#E0D5D2;
-    --price-bg:#5D4037;
-    --price-text:#ffffff;
-}
-
-body.dark-mode {
-    --bg:#1A1514;
-    --main-text:#F5F5DC;
-    --desc-text:#BCAAA4;
-    --accent:#A1887F;
-    --yellow-gold:#D7CCC8;
-    --white:#2D2321;
-    --header-bg:#2D2321;
-    --card-shadow:rgba(0,0,0,.4);
-    --border-color:#4E342E;
-    --price-bg:#A1887F;
-    --price-text:#1A1514;
-}
-
-* {
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Cairo',sans-serif;
-    -webkit-tap-highlight-color:transparent;
-}
-
-body {
-    background-color:var(--bg);
-    color:var(--main-text);
-    line-height:1.6;
-    overflow-x:hidden;
-    padding-bottom:30px;
-}
-
-/* شاشة البداية */
-#splash-screen {
-    position:fixed;
-    top:0;
-    left:0;
-    width:100%;
-    height:100%;
-    background-image:
-        radial-gradient(circle,rgba(93,64,55,.15),rgba(0,0,0,.1)),
-        url('images/splash-bg.jpg');
-    background-size:cover;
-    background-position:center;
-    background-repeat:no-repeat;
-    z-index:9999;
-    display:flex;
-    justify-content:center;
-    align-items:flex-end;
-    padding:0 20px 190px;
-    transition:.5s ease-out;
-    filter:brightness(105%) contrast(100%);
-}
-
-.loader-content {
-    text-align:center;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    width:100%;
-    max-width:360px;
-    padding:0 15px;
-}
-
-.loading-bar {
-    width:100%;
-    max-width:260px;
-    height:8px;
-    background:rgba(0,0,0,.15);
-    margin:0 auto 15px;
-    border-radius:10px;
-    overflow:hidden;
-    position:relative;
-}
-
-.loading-bar span {
-    display:block;
-    width:0%;
-    height:100%;
-    background:var(--accent);
-    border-radius:10px;
-    transition:width .03s linear;
-}
-
-.creative-counter {
-    font-size:1.2rem;
-    font-weight:900;
-    color:#fff;
-    background:rgba(62,39,35,.85);
-    padding:10px 24px;
-    border-radius:35px;
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    gap:8px;
-}
-
-.creative-counter span {
-    color:#D7CCC8;
-    font-variant-numeric:tabular-nums;
-    font-size:1.25rem;
-}
-
-.splash-hidden {
-    transform:translateY(-100%);
-    opacity:0;
-    pointer-events:none;
-}
-
-/* الهيدر */
-header {
-    background:var(--header-bg);
-    position:sticky;
-    top:0;
-    z-index:1000;
-    box-shadow:0 2px 15px var(--card-shadow);
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    padding:8px 0 0;
-}
-
-.header-top {
-    width:100%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    position:relative;
-    margin-bottom:4px;
-    min-height:88px;
-    padding:0 15px;
-}
-
-.header-right-actions,
-.header-left-actions {
-    position:absolute;
-    top:50%;
-    transform:translateY(-50%);
-    display:flex;
-    align-items:center;
-    gap:6px;
-    z-index:10;
-}
-
-.header-right-actions { right:15px; }
-.header-left-actions { left:15px; }
-
-.theme-toggle,
-.admin-trigger-btn {
-    width:38px;
-    height:38px;
-    background:var(--bg);
-    border-radius:12px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    cursor:pointer;
-    font-size:1.15rem;
-    border:1px solid var(--border-color);
-    color:var(--main-text);
-    box-shadow:0 2px 6px var(--card-shadow);
-    transition:transform .15s ease;
-}
-
-.theme-toggle:active,
-.admin-trigger-btn:active {
-    transform:scale(.92);
-}
-
-.header-logo-container {
-    width:78px;
-    height:78px;
-    border-radius:18px;
-    background:var(--white);
-    padding:4px;
-    box-shadow:0 6px 20px var(--card-shadow);
-    overflow:hidden;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    border:2px solid var(--accent);
-}
-
-.header-logo {
-    width:100%;
-    height:100%;
-    border-radius:12px;
-    object-fit:cover;
-}
-
-.header-brand-info {
-    text-align:center;
-    width:100%;
-    padding:2px 15px 6px;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    gap:1px;
-}
-
-.app-inner-title {
-    font-size:1.35rem;
-    font-weight:800;
-    color:var(--accent);
-    letter-spacing:.5px;
-    line-height:1.2;
-}
-
-.app-inner-sub {
-    font-size:.95rem;
-    font-weight:700;
-    color:var(--desc-text);
-    margin-bottom:2px;
-}
-
-/* الأقسام */
-.category-nav {
-    display:flex;
-    overflow-x:auto;
-    white-space:nowrap;
-    padding:10px 14px;
-    gap:16px;
-    scrollbar-width:none;
-    background:var(--header-bg);
-    width:100%;
-    border-top:1px solid var(--border-color);
-    border-bottom:1px solid var(--border-color);
-    scroll-behavior:smooth;
-    margin-top:4px;
-    -webkit-overflow-scrolling:touch;
-}
-
-.category-nav::-webkit-scrollbar { display:none; }
-
-.cat-item {
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    min-width:max-content;
-    flex-shrink:0;
-    padding:0 4px;
-    cursor:pointer;
-}
-
-.cat-img-box {
-    width:54px;
-    height:54px;
-    border-radius:16px;
-    background:#e0e0e0;
-    overflow:hidden;
-    border:2.5px solid transparent;
-    transition:.2s;
-}
-
-.cat-img-box img {
-    width:100%;
-    height:100%;
-    object-fit:cover;
-}
-
-.cat-item.active .cat-img-box {
-    border-color:var(--accent);
-    transform:scale(1.04);
-}
-
-.cat-item span {
-    font-size:.78rem;
-    font-weight:700;
-    color:var(--desc-text);
-    margin-top:5px;
-    white-space:nowrap;
-    text-align:center;
-}
-
-.cat-item.active span { color:var(--accent); }
-
-/* كروت الأصناف */
-.menu-list {
-    padding:15px;
-    max-width:600px;
-    margin:auto;
-    min-height:50vh;
-}
-
-.food-card {
-    background:var(--white);
-    border-radius:16px;
-    margin-bottom:12px;
-    display:flex;
-    padding:12px;
-    gap:10px;
-    align-items:center;
-    box-shadow:0 3px 12px var(--card-shadow);
-    border:1px solid var(--border-color);
-}
-
-.food-card.disabled-item {
-    opacity:.6;
-    filter:grayscale(.5);
-}
-
-.item-img-box {
-    width:90px;
-    height:90px;
-    border-radius:12px;
-    overflow:hidden;
-    background:#f9f9f9;
-    flex-shrink:0;
-    border:1px solid #eee;
-}
-
-.item-img-box img {
-    width:100%;
-    height:100%;
-    object-fit:cover;
-}
-
-.food-info {
-    flex:1;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    min-width:0;
-}
-
-.food-name {
-    font-weight:800;
-    font-size:1rem;
-    color:var(--main-text);
-    margin-bottom:4px;
-    line-height:1.2;
-}
-
-.food-desc {
-    font-size:.7rem;
-    color:var(--desc-text);
-    line-height:1.3;
-    overflow-wrap:anywhere;
-}
-
-.price-side {
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    background:var(--price-bg);
-    padding:8px 12px;
-    border-radius:12px;
-    min-width:80px;
-    box-shadow:0 4px 10px rgba(0,0,0,.15);
-}
-
-.price-val {
-    font-size:1.15rem;
-    font-weight:900;
-    color:var(--price-text);
-    line-height:1.1;
-}
-
-.price-curr {
-    font-size:.65rem;
-    font-weight:700;
-    color:var(--price-text);
-    opacity:.9;
-    margin-top:2px;
-}
-
-.price-side-multi {
-    display:flex;
-    flex-direction:column;
-    gap:4px;
-    min-width:80px;
-}
-
-.price-badge-multi {
-    background:var(--price-bg);
-    border-radius:8px;
-    padding:4px 6px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:5px;
-    box-shadow:0 2px 6px rgba(0,0,0,.1);
-}
-
-.price-size-multi {
-    font-size:.6rem;
-    font-weight:700;
-    color:var(--price-text);
-    opacity:.8;
-}
-
-.price-val-multi {
-    font-size:.85rem;
-    font-weight:900;
-    color:var(--price-text);
-}
-
-.not-available-badge {
-    background:#ffebee;
-    color:#c62828;
-    font-size:.65rem;
-    font-weight:800;
-    padding:2px 6px;
-    border-radius:4px;
-    display:inline-block;
-    margin-right:5px;
-}
-
-/* الفوتر */
-.restaurant-footer {
-    padding:30px 20px;
-    text-align:center;
-    background:var(--white);
-    border-top:1px solid var(--border-color);
-    margin-top:20px;
-}
-
-.branches-container {
-    margin:15px 0 10px;
-    font-size:.85rem;
-    color:var(--desc-text);
-    text-align:right;
-    background:var(--bg);
-    padding:15px;
-    border-radius:16px;
-    border:1px solid var(--border-color);
-    line-height:1.8;
-}
-
-.branch-item strong {
-    color:var(--accent);
-    display:block;
-    font-size:1rem;
-    margin-bottom:5px;
-}
-
-.complaints-box {
-    background:rgba(93,64,55,.08);
-    border:1.5px dashed var(--accent);
-    border-radius:16px;
-    padding:15px;
-    margin-bottom:15px;
-    text-align:center;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:6px;
-}
-
-.complaints-title {
-    font-size:.9rem;
-    font-weight:800;
-    color:var(--accent);
-    display:flex;
-    align-items:center;
-    gap:5px;
-}
-
-.complaints-number {
-    font-size:1.1rem;
-    font-weight:900;
-    color:var(--main-text);
-    text-decoration:none;
-    display:inline-flex;
-    align-items:center;
-    gap:6px;
-    background:var(--white);
-    padding:6px 16px;
-    border-radius:20px;
-    border:1px solid var(--border-color);
-    margin-top:3px;
-}
-
-.footer-rights {
-    font-size:.8rem;
-    color:var(--main-text);
-    font-weight:700;
-    margin-bottom:5px;
-}
-
-.dev-credit {
-    font-size:.85rem;
-    color:var(--desc-text);
-    font-weight:700;
-}
-
-.dev-credit a {
-    color:var(--accent);
-    text-decoration:none;
-    display:block;
-    margin-top:3px;
-}
-
-/* لوحة التحكم */
-.admin-modal {
-    position:fixed;
-    top:0;
-    left:0;
-    width:100%;
-    height:100%;
-    background:rgba(0,0,0,.75);
-    z-index:4000;
-    display:none;
-    justify-content:center;
-    align-items:center;
-    padding:14px;
-}
-
-.admin-box {
-    background:var(--white);
-    width:100%;
-    max-width:480px;
-    border-radius:28px;
-    padding:22px;
-    max-height:90vh;
-    overflow-y:auto;
-    box-shadow:0 20px 50px rgba(0,0,0,.3);
-    animation:smoothFadeIn .2s ease-out;
-}
-
-.admin-header {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:18px;
-}
-
-.admin-header h3 {
-    font-size:1.25rem;
-    font-weight:900;
-    color:var(--accent);
-}
-
-.admin-close {
-    background:var(--bg);
-    border:1px solid var(--border-color);
-    width:34px;
-    height:34px;
-    border-radius:50%;
-    font-weight:800;
-    cursor:pointer;
-    color:var(--main-text);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-}
-
-.admin-cards-grid {
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:12px;
-}
-
-.admin-nav-card {
-    background:#fff;
-    border:2px solid var(--border-color);
-    border-radius:22px;
-    padding:16px 12px 14px;
-    text-align:center;
-    cursor:pointer;
-    transition:transform .15s ease,border-color .15s ease;
-    position:relative;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:flex-start;
-    min-height:175px;
-    box-shadow:0 4px 12px rgba(0,0,0,.03);
-}
-
-.admin-nav-card:active {
-    transform:scale(.96);
-    border-color:var(--accent);
-}
-
-.card-avatar-box {
-    width:62px;
-    height:62px;
-    border-radius:50%;
-    background:#FFF8E1;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    margin-bottom:8px;
-    font-size:2rem;
-    overflow:hidden;
-    box-shadow:0 4px 10px rgba(0,0,0,.05);
-}
-
-.card-avatar-box.orange-bg { background:#FBE9E7; }
-.card-avatar-box.green-bg { background:#E8F5E9; }
-
-.card-title {
-    font-size:1rem;
-    font-weight:900;
-    color:#0f172a;
-    margin-bottom:4px;
-    line-height:1.2;
-}
-
-.card-subtitle {
-    font-size:.72rem;
-    font-weight:700;
-    color:#64748b;
-    line-height:1.35;
-}
-
-.floating-sub-modal {
-    position:fixed;
-    top:0;
-    left:0;
-    width:100%;
-    height:100%;
-    background:rgba(0,0,0,.78);
-    z-index:5500;
-    display:none;
-    justify-content:center;
-    align-items:center;
-    padding:16px;
-}
-
-.floating-card-box {
-    background:var(--white);
-    width:100%;
-    max-width:460px;
-    border-radius:28px;
-    padding:20px;
-    max-height:85vh;
-    overflow-y:auto;
-    box-shadow:0 25px 60px rgba(0,0,0,.45);
-    animation:smoothFadeIn .2s cubic-bezier(.25,1,.5,1);
-    border:1px solid var(--border-color);
-}
-
-@keyframes smoothFadeIn {
-    from {transform:scale(.92);opacity:0}
-    to {transform:scale(1);opacity:1}
-}
-
-.floating-header {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:14px;
-    border-bottom:2px solid var(--border-color);
-    padding-bottom:10px;
-}
-
-.floating-header h4 {
-    font-size:1.15rem;
-    font-weight:900;
-    color:var(--accent);
-}
-
-.admin-custom-input-group {
-    margin-bottom:12px;
-    text-align:right;
-}
-
-.admin-custom-input-group label {
-    display:block;
-    font-size:.85rem;
-    font-weight:800;
-    color:var(--main-text);
-    margin-bottom:6px;
-}
-
-.admin-custom-input-group input {
-    width:100%;
-    padding:13px 14px;
-    background:var(--bg);
-    border:1.5px solid var(--border-color);
-    border-radius:14px;
-    font-size:.9rem;
-    color:var(--main-text);
-    outline:none;
-}
-
-.admin-custom-input-group input:focus {
-    border-color:var(--accent);
-}
-
-.admin-save-btn {
-    width:100%;
-    background:var(--accent);
-    color:white;
-    border:none;
-    padding:14px;
-    border-radius:14px;
-    font-weight:900;
-    font-size:.95rem;
-    cursor:pointer;
-    margin-top:8px;
-}
-
-.switch-row {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:10px 14px;
-    background:var(--bg);
-    border-radius:14px;
-    margin-bottom:8px;
-    border:1px solid var(--border-color);
-    gap:8px;
-}
-
-.switch-label {
-    font-weight:800;
-    font-size:.86rem;
-    color:var(--main-text);
-}
-
-.switch {
-    position:relative;
-    display:inline-block;
-    width:48px;
-    height:26px;
-    flex-shrink:0;
-}
-
-.switch input {
-    opacity:0;
-    width:0;
-    height:0;
-}
-
-.slider {
-    position:absolute;
-    cursor:pointer;
-    top:0;
-    left:0;
-    right:0;
-    bottom:0;
-    background-color:#ccc;
-    transition:.2s;
-    border-radius:34px;
-}
-
-.slider:before {
-    position:absolute;
-    content:"";
-    height:20px;
-    width:20px;
-    left:3px;
-    bottom:3px;
-    background-color:white;
-    transition:.2s;
-    border-radius:50%;
-    box-shadow:0 2px 5px rgba(0,0,0,.2);
-}
-
-input:checked + .slider {
-    background-color:var(--accent);
-}
-
-input:checked + .slider:before {
-    transform:translateX(22px);
-}
-
-.admin-global-actions {
-    display:flex;
-    gap:8px;
-    margin-bottom:12px;
-    flex-wrap:wrap;
-}
-
-.admin-action-btn {
-    flex:1;
-    min-width:120px;
-    padding:9px;
-    border:none;
-    border-radius:12px;
-    font-weight:800;
-    font-size:.82rem;
-    cursor:pointer;
-    color:white;
-}
-
-.btn-enable-all { background:#27ae60; }
-.btn-disable-all { background:#d32f2f; }
-
-.pass-form input {
-    width:100%;
-    padding:14px;
-    border-radius:14px;
-    border:1px solid var(--border-color);
-    background:var(--bg);
-    color:var(--main-text);
-    margin-bottom:12px;
-    font-size:.95rem;
-    text-align:center;
-}
-
-.pass-form button {
-    width:100%;
-    padding:14px;
-    border-radius:14px;
-    border:none;
-    background:var(--accent);
-    color:white;
-    font-weight:800;
-    cursor:pointer;
-}
-
-.current-logged-branch-badge {
-    background:rgba(93,64,55,.12);
-    color:var(--accent);
-    border:1.5px solid var(--accent);
-    border-radius:12px;
-    padding:8px 12px;
-    font-size:.85rem;
-    font-weight:800;
-    margin-bottom:14px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-}
-
-/* حالات التحميل والخطأ */
-.status-screen {
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    padding:50px 20px;
-    text-align:center;
-    min-height:50vh;
-}
-
-.status-screen h3 {
-    color:var(--main-text);
-    font-size:1.2rem;
-    margin-bottom:15px;
-}
-
-.status-screen p {
-    color:var(--desc-text);
-    font-size:.9rem;
-    margin-bottom:20px;
-}
-
-.retry-btn {
-    background:var(--accent);
-    color:white;
-    border:none;
-    padding:12px 30px;
-    border-radius:12px;
-    font-weight:800;
-    font-size:1rem;
-    cursor:pointer;
-}
-
-.spinner {
-    width:40px;
-    height:40px;
-    border:4px solid var(--border-color);
-    border-top-color:var(--accent);
-    border-radius:50%;
-    animation:spin 1s linear infinite;
-    margin-bottom:15px;
-}
-
-@keyframes spin {
-    to {transform:rotate(360deg)}
-}
-
-@media(max-width:360px) {
-    .food-card { gap:7px;padding:8px; }
-    .item-img-box { width:75px;height:75px; }
-    .price-side { min-width:68px;padding:7px; }
-    .price-side-multi { min-width:68px; }
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>كبابجي أبو علاء | المنيو الرسمي</title>
+    
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#5D4037">
+    
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="كبابجي أبو علاء">
+    <link rel="apple-touch-icon" href="images/logooo.png">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- مكتبة PapaParse لقراءة شيت جوجل بدقة عالية -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+
+    <style>
+        :root {
+            --bg: #FDFBF7; --main-text: #3E2723; --desc-text: #6D4C41; --accent: #5D4037; 
+            --yellow-gold: #8D6E63; --white: #ffffff; --header-bg: #ffffff;
+            --card-shadow: rgba(93, 64, 55, 0.08); --border-color: #E0D5D2;
+            --price-bg: #5D4037; --price-text: #ffffff;
+        }
+
+        body.dark-mode {
+            --bg: #1A1514; --main-text: #F5F5DC; --desc-text: #BCAAA4; --accent: #A1887F; 
+            --yellow-gold: #D7CCC8; --white: #2D2321; --header-bg: #2D2321;
+            --card-shadow: rgba(0, 0, 0, 0.4); --border-color: #4E342E;
+            --price-bg: #A1887F; --price-text: #1A1514;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent; }
+        
+        body { background-color: var(--bg); color: var(--main-text); line-height: 1.6; overflow-x: hidden; padding-bottom: 30px; }
+
+        /* شاشة البداية */
+        #splash-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: radial-gradient(circle, rgba(93, 64, 55, 0.15) 0%, rgba(0, 0, 0, 0.1) 100%), url('images/splash-bg.jpg');
+            background-size: cover; background-position: center; background-repeat: no-repeat;
+            z-index: 9999; display: flex; justify-content: center; align-items: flex-end;
+            padding: 0 20px 190px 20px; transition: 0.5s ease-out; filter: brightness(105%) contrast(100%);
+        }
+        
+        .loader-content { text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; max-width: 360px; padding: 0 15px; }
+        .loading-bar { width: 100%; max-width: 260px; height: 8px; background: rgba(0, 0, 0, 0.15); margin: 0 auto 15px auto; border-radius: 10px; overflow: hidden; position: relative; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); }
+        .loading-bar span { display: block; width: 0%; height: 100%; background: var(--accent); border-radius: 10px; transition: width 0.03s linear; }
+        .creative-counter { font-size: 1.2rem; font-weight: 900; color: #ffffff; background: rgba(62, 39, 35, 0.85); padding: 10px 24px; border-radius: 35px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3); border: 1.5px solid rgba(255, 255, 255, 0.4); }
+        .creative-counter span { color: #D7CCC8; font-variant-numeric: tabular-nums; font-size: 1.25rem; }
+        .splash-hidden { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+
+        /* الهيدر */
+        header { background: var(--header-bg); position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 15px var(--card-shadow); display: flex; flex-direction: column; align-items: center; padding: 8px 0 0 0; }
+        .header-top { width: 100%; display: flex; align-items: center; justify-content: center; position: relative; margin-bottom: 4px; min-height: 88px; padding: 0 15px; }
+        .header-right-actions { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); display: flex; align-items: center; gap: 6px; z-index: 10; }
+        .header-left-actions { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); display: flex; align-items: center; gap: 6px; z-index: 10; }
+        .theme-toggle, .admin-trigger-btn { width: 38px; height: 38px; background: var(--bg); border-radius: 12px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 1.15rem; border: 1px solid var(--border-color); color: var(--main-text); box-shadow: 0 2px 6px var(--card-shadow); transition: transform 0.15s ease; }
+        .theme-toggle:active, .admin-trigger-btn:active { transform: scale(0.92); }
+        .header-logo-container { width: 78px; height: 78px; border-radius: 18px; background: var(--white); padding: 4px; box-shadow: 0 6px 20px var(--card-shadow); overflow: hidden; display: flex; align-items: center; justify-content: center; border: 2px solid var(--accent); }
+        .header-logo { width: 100%; height: 100%; border-radius: 12px; object-fit: cover; }
+        .header-brand-info { text-align: center; width: 100%; padding: 2px 15px 6px 15px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
+        .app-inner-title { font-size: 1.35rem; font-weight: 800; color: var(--accent); letter-spacing: 0.5px; line-height: 1.2; }
+        .app-inner-sub { font-size: 0.95rem; font-weight: 700; color: var(--desc-text); margin-bottom: 2px; }
+
+        /* شريط التصنيفات */
+        .category-nav { display: flex; overflow-x: auto; white-space: nowrap; padding: 10px 14px; gap: 16px; scrollbar-width: none; background: var(--header-bg); width: 100%; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); scroll-behavior: smooth; margin-top: 4px; -webkit-overflow-scrolling: touch; }
+        .category-nav::-webkit-scrollbar { display: none; }
+        .cat-item { display: flex; flex-direction: column; align-items: center; min-width: max-content; flex-shrink: 0; padding: 0 4px; cursor: pointer; }
+        .cat-img-box { width: 54px; height: 54px; border-radius: 16px; background: #e0e0e0; overflow: hidden; border: 2.5px solid transparent; transition: 0.2s; }
+        .cat-img-box img { width: 100%; height: 100%; object-fit: cover; }
+        .cat-item.active .cat-img-box { border-color: var(--accent); transform: scale(1.04); }
+        .cat-item span { font-size: 0.78rem; font-weight: 700; color: var(--desc-text); margin-top: 5px; white-space: nowrap; text-align: center; }
+        .cat-item.active span { color: var(--accent); }
+        
+        /* التصميم الجديد للكارت */
+        .menu-list { padding: 15px; max-width: 600px; margin: auto; min-height: 50vh; }
+        .food-card { background: var(--white); border-radius: 16px; margin-bottom: 12px; display: flex; padding: 12px; gap: 10px; align-items: center; box-shadow: 0 3px 12px var(--card-shadow); border: 1px solid var(--border-color); }
+        .food-card.disabled-item { opacity: 0.6; filter: grayscale(0.5); }
+        .item-img-box { width: 90px; height: 90px; border-radius: 12px; overflow: hidden; background: #f9f9f9; flex-shrink: 0; border: 1px solid #eee; }
+        .item-img-box img { width: 100%; height: 100%; object-fit: cover; }
+        .food-info { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+        .food-name { font-weight: 800; font-size: 1rem; color: var(--main-text); margin-bottom: 4px; line-height: 1.2; }
+        .food-desc { font-size: 0.7rem; color: var(--desc-text); line-height: 1.3; }
+        
+        /* السعر على الشمال */
+        .price-side { display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--price-bg); padding: 8px 12px; border-radius: 12px; min-width: 80px; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
+        .price-val { font-size: 1.15rem; font-weight: 900; color: var(--price-text); line-height: 1.1; }
+        .price-curr { font-size: 0.65rem; font-weight: 700; color: var(--price-text); opacity: 0.9; margin-top: 2px; }
+        .price-side-multi { display: flex; flex-direction: column; gap: 4px; min-width: 80px; }
+        .price-badge-multi { background: var(--price-bg); border-radius: 8px; padding: 4px 6px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+        .price-size-multi { font-size: 0.6rem; font-weight: 700; color: var(--price-text); opacity: 0.8; }
+        .price-val-multi { font-size: 0.85rem; font-weight: 900; color: var(--price-text); }
+        .not-available-badge { background: #ffebee; color: #c62828; font-size: 0.65rem; font-weight: 800; padding: 2px 6px; border-radius: 4px; display: inline-block; margin-right: 5px; }
+
+        /* الفوتر */
+        .restaurant-footer { padding: 30px 20px; text-align: center; background: var(--white); border-top: 1px solid var(--border-color); margin-top: 20px; }
+        .branches-container { margin: 15px 0 10px 0; font-size: 0.85rem; color: var(--desc-text); text-align: right; background: var(--bg); padding: 15px; border-radius: 16px; border: 1px solid var(--border-color); line-height: 1.8; }
+        .branch-item strong { color: var(--accent); display: block; font-size: 1rem; margin-bottom: 5px; }
+        .complaints-box { background: rgba(93, 64, 55, 0.08); border: 1.5px dashed var(--accent); border-radius: 16px; padding: 15px; margin-bottom: 15px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+        .complaints-title { font-size: 0.9rem; font-weight: 800; color: var(--accent); display: flex; align-items: center; gap: 5px; }
+        .complaints-number { font-size: 1.1rem; font-weight: 900; color: var(--main-text); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; background: var(--white); padding: 6px 16px; border-radius: 20px; border: 1px solid var(--border-color); margin-top: 3px; }
+        .footer-rights { font-size: 0.8rem; color: var(--main-text); font-weight: 700; margin-bottom: 5px; }
+        .dev-credit { font-size: 0.85rem; color: var(--desc-text); font-weight: 700; }
+        .dev-credit a { color: var(--accent); text-decoration: none; display: block; margin-top: 3px; }
+
+        /* لوحة التحكم */
+        .admin-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.75); z-index: 4000; display: none; justify-content: center; align-items: center; padding: 14px; }
+        .admin-box { background: var(--white); width: 100%; max-width: 480px; border-radius: 28px; padding: 22px; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 50px rgba(0,0,0,0.3); animation: smoothFadeIn 0.2s ease-out; }
+        .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+        .admin-header h3 { font-size: 1.25rem; font-weight: 900; color: var(--accent); display: flex; align-items: center; gap: 6px; }
+        .admin-close { background: var(--bg); border: 1px solid var(--border-color); width: 34px; height: 34px; border-radius: 50%; font-weight: 800; cursor: pointer; color: var(--main-text); display: flex; align-items: center; justify-content: center; }
+        .admin-cards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .admin-nav-card { background: #ffffff; border: 2px solid var(--border-color); border-radius: 22px; padding: 16px 12px 14px 12px; text-align: center; cursor: pointer; transition: transform 0.15s ease, border-color 0.15s ease; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; min-height: 175px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
+        .admin-nav-card:active { transform: scale(0.96); border-color: var(--accent); }
+        .card-avatar-box { width: 62px; height: 62px; border-radius: 50%; background: #FFF8E1; display: flex; align-items: center; justify-content: center; margin-bottom: 8px; font-size: 2rem; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .card-avatar-box.orange-bg { background: #FBE9E7; }
+        .card-avatar-box.green-bg { background: #E8F5E9; }
+        .card-title { font-size: 1rem; font-weight: 900; color: #0f172a; margin-bottom: 4px; line-height: 1.2; }
+        .card-subtitle { font-size: 0.72rem; font-weight: 700; color: #64748b; line-height: 1.35; }
+
+        .floating-sub-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.78); z-index: 5500; display: none; justify-content: center; align-items: center; padding: 16px; }
+        .floating-card-box { background: var(--white); width: 100%; max-width: 460px; border-radius: 28px; padding: 20px; max-height: 85vh; overflow-y: auto; box-shadow: 0 25px 60px rgba(0,0,0,0.45); animation: smoothFadeIn 0.2s cubic-bezier(0.25, 1, 0.5, 1); border: 1px solid var(--border-color); }
+        @keyframes smoothFadeIn { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .floating-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 2px solid var(--border-color); padding-bottom: 10px; }
+        .floating-header h4 { font-size: 1.15rem; font-weight: 900; color: var(--accent); display: flex; align-items: center; gap: 6px; }
+        .admin-custom-input-group { margin-bottom: 12px; text-align: right; }
+        .admin-custom-input-group label { display: block; font-size: 0.85rem; font-weight: 800; color: var(--main-text); margin-bottom: 6px; }
+        .admin-custom-input-group input { width: 100%; padding: 13px 14px; background: var(--bg); border: 1.5px solid var(--border-color); border-radius: 14px; font-size: 0.9rem; color: var(--main-text); outline: none; }
+        .admin-custom-input-group input:focus { border-color: var(--accent); }
+        .admin-save-btn { width: 100%; background: var(--accent); color: white; border: none; padding: 14px; border-radius: 14px; font-weight: 900; font-size: 0.95rem; cursor: pointer; margin-top: 8px; box-shadow: 0 4px 12px rgba(93, 64, 55, 0.25); }
+
+        .switch-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: var(--bg); border-radius: 14px; margin-bottom: 8px; border: 1px solid var(--border-color); }
+        .switch-label { font-weight: 800; font-size: 0.86rem; color: var(--main-text); }
+        .switch { position: relative; display: inline-block; width: 48px; height: 26px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .2s; border-radius: 34px; }
+        .slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 3px; bottom: 3px; background-color: white; transition: .2s; border-radius: 50%; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        input:checked + .slider { background-color: var(--accent); }
+        input:checked + .slider:before { transform: translateX(22px); }
+
+        .admin-global-actions { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+        .admin-action-btn { flex: 1; min-width: 120px; padding: 9px; border: none; border-radius: 12px; font-weight: 800; font-size: 0.82rem; cursor: pointer; color: white; }
+        .btn-enable-all { background: #27ae60; }
+        .btn-disable-all { background: #d32f2f; }
+
+        .pass-form input { width: 100%; padding: 14px; border-radius: 14px; border: 1px solid var(--border-color); background: var(--bg); color: var(--main-text); margin-bottom: 12px; font-size: 0.95rem; text-align: center; }
+        .pass-form button { width: 100%; padding: 14px; border-radius: 14px; border: none; background: var(--accent); color: white; font-weight: 800; cursor: pointer; }
+        .current-logged-branch-badge { background: rgba(93, 64, 55, 0.12); color: var(--accent); border: 1.5px solid var(--accent); border-radius: 12px; padding: 8px 12px; font-size: 0.85rem; font-weight: 800; margin-bottom: 14px; display: flex; align-items: center; justify-content: center; }
+        
+        /* ستايل شاشة التحميل والخطأ */
+        .status-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 50px 20px; text-align: center; height: 50vh; }
+        .status-screen h3 { color: var(--main-text); font-size: 1.2rem; margin-bottom: 15px; }
+        .status-screen p { color: var(--desc-text); font-size: 0.9rem; margin-bottom: 20px; }
+        .retry-btn { background: var(--accent); color: white; border: none; padding: 12px 30px; border-radius: 12px; font-weight: 800; font-size: 1rem; cursor: pointer; box-shadow: 0 4px 12px rgba(93, 64, 55, 0.25); }
+        
+        .spinner { width: 40px; height: 40px; border: 4px solid var(--border-color); border-top-color: var(--accent); border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 15px; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
 </head>
-
 <body>
 
-<!-- شاشة البداية -->
-<div id="splash-screen">
-    <div class="loader-content">
-        <div class="loading-bar">
-            <span id="progressBarFill"></span>
-        </div>
-        <div class="creative-counter">
-            أشهى المشويات في مصر #
-            <span id="loadPercentage">0</span>%
-        </div>
-    </div>
-</div>
-
-<!-- الهيدر -->
-<header>
-    <div class="header-top">
-
-        <div class="header-right-actions">
-            <button class="admin-trigger-btn"
-                    onclick="openAdminPanel()"
-                    title="لوحة التحكم">⚙️</button>
-        </div>
-
-        <div class="header-logo-container">
-            <img src="images/logooo.png"
-                 class="header-logo"
-                 alt="لوجو كبابجي أبو علاء"
-                 onerror="this.src='https://placehold.co/150x150/5D4037/FFF?text=Logo'">
-        </div>
-
-        <div class="header-left-actions">
-            <button class="theme-toggle"
-                    onclick="toggleTheme()"
-                    id="themeBtn"
-                    title="الوضع الليلي / النهاري">🌙</button>
+    <div id="splash-screen">
+        <div class="loader-content">
+            <div class="loading-bar"><span id="progressBarFill"></span></div>
+            <div class="creative-counter">أشهى المشويات في مصر # <span id="loadPercentage">0</span>%</div>
         </div>
     </div>
 
-    <div class="header-brand-info">
-        <div class="app-inner-title">كبابجي أبو علاء</div>
-        <div class="app-inner-sub">Kababgy Abu Alaa</div>
+    <header>
+        <div class="header-top">
+            <div class="header-right-actions">
+                <button class="admin-trigger-btn" onclick="openAdminPanel()" title="لوحة التحكم">⚙️</button>
+            </div>
+            
+            <div class="header-logo-container">
+                <img src="images/logooo.png" class="header-logo" alt="لوجو كبابجي أبو علاء" onerror="this.src='https://placehold.co/150x150/5D4037/FFF?text=Logo'">
+            </div>
+
+            <div class="header-left-actions">
+                <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn" title="الوضع الليلي / النهاري">🌙</button>
+            </div>
+        </div>
+        <div class="header-brand-info">
+            <div class="app-inner-title">كبابجي أبو علاء</div>
+            <div class="app-inner-sub">Kababgy Abu Alaa</div>
+        </div>
+        <div class="category-nav" id="catNav"></div>
+    </header>
+
+    <div id="menuList" class="menu-list">
+        <!-- سيتم تحميل الأصناف هنا -->
     </div>
 
-    <div class="category-nav" id="catNav"></div>
-</header>
+    <!-- لوحة التحكم -->
+    <div class="admin-modal" id="adminModal" onclick="if(event.target==this) closeAdminPanel()">
+        <div class="admin-box">
+            <div class="admin-header">
+                <h3>⚙️ واجهة الإدارة والتحكم</h3>
+                <button class="admin-close" onclick="closeAdminPanel()">✕</button>
+            </div>
+            
+            <div id="adminAuthView">
+                <div class="pass-form">
+                    <div style="background: rgba(93, 64, 55, 0.08); border: 1.5px solid var(--accent); border-radius: 14px; padding: 10px; margin-bottom: 15px; font-weight: 800; font-size: 0.9rem; text-align: center; color: var(--accent);">
+                        📍 الإدارة للمطعم
+                    </div>
+                    <p style="margin-bottom: 12px; font-weight: 800; font-size: 0.88rem; text-align: center; color: var(--desc-text);">أدخل كلمة المرور للدخول للوحة:</p>
+                    <input type="password" id="adminPassInput" placeholder="كلمة المرور" autofocus>
+                    <button onclick="verifyAdminPassword()">دخول لوحة التحكم</button>
+                </div>
+            </div>
 
-<!-- المنيو -->
-<div id="menuList" class="menu-list"></div>
-
-<!-- لوحة الإدارة -->
-<div class="admin-modal"
-     id="adminModal"
-     onclick="if(event.target===this)closeAdminPanel()">
-
-    <div class="admin-box">
-        <div class="admin-header">
-            <h3>⚙️ واجهة الإدارة والتحكم</h3>
-            <button class="admin-close"
-                    onclick="closeAdminPanel()">✕</button>
-        </div>
-
-        <div id="adminAuthView">
-            <div class="pass-form">
-
-                <div style="background:rgba(93,64,55,.08);border:1.5px solid var(--accent);border-radius:14px;padding:10px;margin-bottom:15px;font-weight:800;font-size:.9rem;text-align:center;color:var(--accent)">
-                    📍 الإدارة للمطعم
+            <div id="adminDashboardView" style="display: none;">
+                <div class="current-logged-branch-badge">
+                    <span>📍 لوحة تحكم المطعم</span>
                 </div>
 
-                <p style="margin-bottom:12px;font-weight:800;font-size:.88rem;text-align:center;color:var(--desc-text)">
-                    أدخل كلمة المرور للدخول للوحة:
-                </p>
+                <div class="admin-cards-grid">
+                    <div class="admin-nav-card" onclick="openFloatingModal('statusModal')">
+                        <div class="card-avatar-box orange-bg">📦</div>
+                        <div class="card-title">إدارة الأصناف</div>
+                        <div class="card-subtitle">تشغيل وإيقاف الوجبات بالمطعم (متوفر/غير متوفر)</div>
+                    </div>
 
-                <input type="password"
-                       id="adminPassInput"
-                       placeholder="كلمة المرور"
-                       autocomplete="current-password">
-
-                <button onclick="verifyAdminPassword()">
-                    دخول لوحة التحكم
-                </button>
-            </div>
-        </div>
-
-        <div id="adminDashboardView" style="display:none">
-            <div class="current-logged-branch-badge">
-                <span>📍 لوحة تحكم المطعم</span>
-            </div>
-
-            <div class="admin-cards-grid">
-
-                <div class="admin-nav-card"
-                     onclick="openFloatingModal('statusModal')">
-                    <div class="card-avatar-box orange-bg">📦</div>
-                    <div class="card-title">إدارة الأصناف</div>
-                    <div class="card-subtitle">
-                        تشغيل وإيقاف الوجبات بالمطعم (متوفر/غير متوفر)
+                    <div class="admin-nav-card" onclick="openFloatingModal('contactsModal')">
+                        <div class="card-avatar-box green-bg">📞</div>
+                        <div class="card-title">أرقام المطعم</div>
+                        <div class="card-subtitle">تعديل أرقام الهواتف والشكاوى في الفوتر</div>
                     </div>
                 </div>
+            </div>
+        </div>
+    </div>
 
-                <div class="admin-nav-card"
-                     onclick="openFloatingModal('contactsModal')">
-                    <div class="card-avatar-box green-bg">📞</div>
-                    <div class="card-title">أرقام المطعم</div>
-                    <div class="card-subtitle">
-                        تعديل أرقام الهواتف والشكاوى في الفوتر
-                    </div>
+    <div class="floating-sub-modal" id="contactsModal" onclick="if(event.target==this) closeFloatingModal('contactsModal')">
+        <div class="floating-card-box">
+            <div class="floating-header">
+                <h4>📞 التحكم في أرقام المطعم</h4>
+                <button class="admin-close" onclick="closeFloatingModal('contactsModal')">✕</button>
+            </div>
+            
+            <div style="background: rgba(93, 64, 55, 0.08); border: 1.5px solid var(--accent); border-radius: 16px; padding: 12px; margin-bottom: 14px;">
+                <div style="font-weight: 900; font-size: 0.98rem; color: var(--accent); margin-bottom: 10px;">🟢 بيانات المطعم:</div>
+                
+                <div class="admin-custom-input-group">
+                    <label>📱 رقم الحجز/الطلبات (واتساب):</label>
+                    <input type="tel" id="edit_order_phone" placeholder="01063014589">
                 </div>
-
+                <div class="admin-custom-input-group">
+                    <label>📞 رقم الفوتر (1):</label>
+                    <input type="tel" id="edit_display_phone1" placeholder="01555557033">
+                </div>
+                <div class="admin-custom-input-group">
+                    <label>📞 رقم الفوتر (2):</label>
+                    <input type="tel" id="edit_display_phone2" placeholder="01555557044">
+                </div>
+                <div class="admin-custom-input-group">
+                    <label>⚠️ رقم الشكاوى:</label>
+                    <input type="tel" id="edit_complaint_phone" placeholder="01063014589">
+                </div>
             </div>
+
+            <button class="admin-save-btn" onclick="saveContactsToFirebase()">💾 حفظ وتحديث الأرقام فوراً</button>
         </div>
     </div>
-</div>
 
-<!-- إدارة الأرقام -->
-<div class="floating-sub-modal"
-     id="contactsModal"
-     onclick="if(event.target===this)closeFloatingModal('contactsModal')">
-
-    <div class="floating-card-box">
-        <div class="floating-header">
-            <h4>📞 التحكم في أرقام المطعم</h4>
-            <button class="admin-close"
-                    onclick="closeFloatingModal('contactsModal')">✕</button>
-        </div>
-
-        <div style="background:rgba(93,64,55,.08);border:1.5px solid var(--accent);border-radius:16px;padding:12px;margin-bottom:14px">
-
-            <div style="font-weight:900;font-size:.98rem;color:var(--accent);margin-bottom:10px">
-                🟢 بيانات المطعم:
+    <div class="floating-sub-modal" id="statusModal" onclick="if(event.target==this) closeFloatingModal('statusModal')">
+        <div class="floating-card-box">
+            <div class="floating-header">
+                <h4>📦 إدارة وحالة الأصناف</h4>
+                <button class="admin-close" onclick="closeFloatingModal('statusModal')">✕</button>
+            </div>
+            
+            <div style="background: rgba(93, 64, 55, 0.08); border: 1.5px solid var(--accent); border-radius: 14px; padding: 10px 14px; margin-bottom: 14px; font-weight: 800; font-size: 0.88rem; color: var(--accent); text-align: center;">
+                📍 إدارة أصناف المطعم
             </div>
 
-            <div class="admin-custom-input-group">
-                <label>📱 رقم الحجز/الطلبات (واتساب):</label>
-                <input type="tel" id="edit_order_phone" placeholder="01063014589">
+            <div class="admin-global-actions">
+                <button class="admin-action-btn btn-enable-all" onclick="setAllItemsStatus(true)">✅ تشغيل جميع الأصناف</button>
+                <button class="admin-action-btn btn-disable-all" onclick="setAllItemsStatus(false)">🛑 إيقاف جميع الأصناف</button>
             </div>
-
-            <div class="admin-custom-input-group">
-                <label>📞 رقم الفوتر (1):</label>
-                <input type="tel" id="edit_display_phone1" placeholder="01555557033">
-            </div>
-
-            <div class="admin-custom-input-group">
-                <label>📞 رقم الفوتر (2):</label>
-                <input type="tel" id="edit_display_phone2" placeholder="01555557044">
-            </div>
-
-            <div class="admin-custom-input-group">
-                <label>⚠️ رقم الشكاوى:</label>
-                <input type="tel" id="edit_complaint_phone" placeholder="01063014589">
-            </div>
+            <div id="adminItemsList">جاري تحميل الأصناف...</div>
         </div>
-
-        <button class="admin-save-btn"
-                onclick="saveContactsToFirebase()">
-            💾 حفظ وتحديث الأرقام فوراً
-        </button>
-    </div>
-</div>
-
-<!-- إدارة حالة الأصناف -->
-<div class="floating-sub-modal"
-     id="statusModal"
-     onclick="if(event.target===this)closeFloatingModal('statusModal')">
-
-    <div class="floating-card-box">
-        <div class="floating-header">
-            <h4>📦 إدارة وحالة الأصناف</h4>
-            <button class="admin-close"
-                    onclick="closeFloatingModal('statusModal')">✕</button>
-        </div>
-
-        <div style="background:rgba(93,64,55,.08);border:1.5px solid var(--accent);border-radius:14px;padding:10px 14px;margin-bottom:14px;font-weight:800;font-size:.88rem;color:var(--accent);text-align:center">
-            📍 إدارة أصناف المطعم
-        </div>
-
-        <div class="admin-global-actions">
-            <button class="admin-action-btn btn-enable-all"
-                    onclick="setAllItemsStatus(true)">
-                ✅ تشغيل جميع الأصناف
-            </button>
-
-            <button class="admin-action-btn btn-disable-all"
-                    onclick="setAllItemsStatus(false)">
-                🛑 إيقاف جميع الأصناف
-            </button>
-        </div>
-
-        <div id="adminItemsList">جاري تحميل الأصناف...</div>
-    </div>
-</div>
-
-<!-- الفوتر -->
-<footer class="restaurant-footer">
-    <div class="branches-container" id="footerBranchesContainer"></div>
-
-    <div class="complaints-container"
-         id="footerComplaintsContainer"
-         style="display:flex;flex-direction:column;gap:10px;margin-bottom:20px">
     </div>
 
-    <p class="footer-rights">
-        جميع الحقوق محفوظة لـ كبابجي أبو علاء 2026 ©
-    </p>
+    <footer class="restaurant-footer">
+        <div class="branches-container" id="footerBranchesContainer"></div>
 
-    <div class="dev-credit">
-        Designed by eng / Ahmed Jaber
-        <a href="tel:01030252806">📞 01030252806</a>
-    </div>
-</footer>
+        <div class="complaints-container" id="footerComplaintsContainer" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px;"></div>
 
-<!-- Firebase -->
-<script type="module">
-import { initializeApp }
-from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+        <p class="footer-rights">جميع الحقوق محفوظة لـ كبابجي أبو علاء 2026 ©</p>
+        <div class="dev-credit">
+            Designed by eng / Ahmed Jaber
+            <a href="tel:01030252806">📞 01030252806</a>
+        </div>
+    </footer>
 
-import {
-    getFirestore,
-    doc,
-    getDoc,
-    setDoc,
-    onSnapshot
-}
-from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+        import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
-const firebaseConfig = {
-    apiKey: "AIzaSyDmfFQebI0F8z6_jyn-dqqXVKDjrWVzrV0",
-    authDomain: "dalaa-kersh.firebaseapp.com",
-    projectId: "dalaa-kersh",
-    storageBucket: "dalaa-kersh.firebasestorage.app",
-    messagingSenderId: "342388919338",
-    appId: "1:342388919338:web:bf1e0d4c3fb5b4c01ac753",
-    measurementId: "G-C889TX533T"
-};
-
-try {
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-
-    window.db = db;
-    window.firebaseModules = {
-        doc,
-        getDoc,
-        setDoc,
-        onSnapshot
-    };
-
-    window.dispatchEvent(new Event("firebase-ready"));
-
-} catch (error) {
-    console.error("Firebase initialization error:", error);
-
-    window.dispatchEvent(
-        new CustomEvent("firebase-error", {
-            detail:error
-        })
-    );
-}
-</script>
-
-<script>
-/* =========================================
-   إعدادات عامة
-========================================= */
-
-const IMAGES_PATH = "./images/";
-
-const DEFAULT_IMG =
-    "https://placehold.co/200x200/f5efeb/5d4037?text=Food";
-
-/*
-   رابط Google Sheets المنشور CSV
-   يجب أن يكون الشيت منشوراً على الويب بصيغة CSV
-*/
-const GOOGLE_SHEET_CSV_URL =
-"https://docs.google.com/spreadsheets/d/e/2PACX-1vRkVSqzCPUr8TMA1VzSGXUjJ9OrGJDSpxIfcSqZgJNdlMpg-40QtSwzyDlkDJk19z5-fkA3d7IMvNOZ/pub?output=csv";
-
-/*
-   ترتيب أعمدة الشيت المتوقع:
-
-   A = القسم
-   B = اسم الصنف
-   C = الوصف
-   D = السعر
-   E = اسم الصورة (اختياري)
-
-   مثال:
-   مشويات,كباب,لحم مشوي,250,kabab.jpg
-*/
-
-let menuData = [];
-let itemStatusMap = {};
-let adminBranchStatusMap = {};
-let currentActiveCategory = null;
-let fetchInterval = null;
-let menuUnsubscribe = null;
-let contactsUnsubscribe = null;
-let firebaseReady = false;
-
-let singleBranchData = {
-    id:"kababgy_abu_alaa",
-    name:"كبابجي أبو علاء",
-    address:"شارع رين طابق الديابة - بولاق الدكرور",
-    orderPhone:"201063014589",
-    displayPhone1:"01555557033",
-    displayPhone2:"01555557044",
-    complaintPhone:"01063014589"
-};
-
-/* =========================================
-   أدوات النصوص
-========================================= */
-
-function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, char => {
-        const map = {
-            "&":"&amp;",
-            "<":"&lt;",
-            ">":"&gt;",
-            '"':"&quot;",
-            "'":"&#39;"
+        const firebaseConfig = {
+          apiKey: "AIzaSyDmfFQebI0F8z6_jyn-dqqXVKDjrWVzrV0",
+          authDomain: "dalaa-kersh.firebaseapp.com",
+          projectId: "dalaa-kersh",
+          storageBucket: "dalaa-kersh.firebasestorage.app",
+          messagingSenderId: "342388919338",
+          appId: "1:342388919338:web:bf1e0d4c3fb5b4c01ac753",
+          measurementId: "G-C889TX533T"
         };
 
-        return map[char];
-    });
-}
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
 
-function escapeAttribute(value) {
-    return escapeHTML(value);
-}
+        window.db = db;
+        window.firebaseModules = { doc, getDoc, setDoc, onSnapshot };
+        
+        window.dispatchEvent(new Event('firebase-ready'));
+    </script>
 
-/* =========================================
-   الوضع الليلي
-========================================= */
+    <script>
+        const IMAGES_PATH = "./images/"; 
+        const DEFAULT_IMG = "https://placehold.co/200x200/f5efeb/5d4037?text=Food";
+        
+        // ضع رابط الشيت هنا
+        const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRkVSqzCPUr8TMA1VzSGXUjJ9OrGJDSpxIfcSqZgJNdlMpg-40QtSwzyDlkDJk19z5-fkA3d7IMvNOZ/pub?output=csv"; 
 
-function toggleTheme() {
-    document.body.classList.toggle("dark-mode");
+        let menuData = [];
+        let itemStatusMap = {}; 
+        let currentActiveCategory = null;
+        let fetchInterval = null; 
 
-    const dark =
-        document.body.classList.contains("dark-mode");
-
-    document.getElementById("themeBtn").innerText =
-        dark ? "☀️" : "🌙";
-
-    try {
-        localStorage.setItem(
-            "kababgy_theme",
-            dark ? "dark" : "light"
-        );
-    } catch (e) {}
-}
-
-(function loadSavedTheme() {
-    try {
-        const theme = localStorage.getItem("kababgy_theme");
-
-        if (theme === "dark") {
-            document.body.classList.add("dark-mode");
-            document.getElementById("themeBtn").innerText = "☀️";
-        }
-    } catch (e) {}
-})();
-
-/* =========================================
-   عداد شاشة البداية
-========================================= */
-
-let isCounterRunning = false;
-
-function startCreativeCounter() {
-    if (isCounterRunning) return;
-
-    isCounterRunning = true;
-
-    const counterEl =
-        document.getElementById("loadPercentage");
-
-    const barFill =
-        document.getElementById("progressBarFill");
-
-    let count = 0;
-    const duration = 3000;
-    const intervalTime = duration / 100;
-
-    const timer = setInterval(() => {
-        count++;
-
-        if (count <= 100) {
-            if (counterEl) counterEl.innerText = count;
-            if (barFill) barFill.style.width = count + "%";
-        } else {
-            clearInterval(timer);
-        }
-    }, intervalTime);
-}
-
-/* =========================================
-   قراءة CSV بشكل صحيح
-========================================= */
-
-function parseCSV(text) {
-    const rows = [];
-    let row = [];
-    let current = "";
-    let inQuotes = false;
-
-    for (let i = 0; i < text.length; i++) {
-        const char = text[i];
-        const next = text[i + 1];
-
-        if (char === '"') {
-            if (inQuotes && next === '"') {
-                current += '"';
-                i++;
-            } else {
-                inQuotes = !inQuotes;
-            }
-        }
-
-        else if (char === "," && !inQuotes) {
-            row.push(current);
-            current = "";
-        }
-
-        else if (
-            (char === "\n" || char === "\r") &&
-            !inQuotes
-        ) {
-            row.push(current);
-
-            if (row.some(cell => cell.trim() !== "")) {
-                rows.push(row);
-            }
-
-            row = [];
-            current = "";
-
-            if (char === "\r" && next === "\n") {
-                i++;
-            }
-        }
-
-        else {
-            current += char;
-        }
-    }
-
-    if (current !== "" || row.length > 0) {
-        row.push(current);
-
-        if (row.some(cell => cell.trim() !== "")) {
-            rows.push(row);
-        }
-    }
-
-    return rows;
-}
-
-/* =========================================
-   تحويل أسعار متعددة
-========================================= */
-
-function parsePrice(priceStr) {
-    const raw = String(priceStr ?? "").trim();
-
-    /*
-       صيغة السعر الواحد:
-       250
-
-       صيغة الأسعار المتعددة:
-       صغير:100|كبير:200
-    */
-
-    if (!raw.includes("|") && !raw.includes(":")) {
-        return {
-            price:raw || "0",
-            variants:null
+        let singleBranchData = { 
+            id: 'kababgy_abu_alaa', 
+            name: 'كبابجي أبو علاء', 
+            address: 'شارع رين طابق الديابة - بولاق الدكرور', 
+            orderPhone: '201063014589', 
+            displayPhone1: '01555557033', 
+            displayPhone2: '01555557044',
+            complaintPhone: '01063014589'
         };
-    }
 
-    const parts = raw.split("|").filter(Boolean);
+        let menuUnsubscribe = null;
 
-    const variants = parts.map(part => {
-        const separatorIndex = part.indexOf(":");
-
-        if (separatorIndex === -1) {
-            return {
-                size:"",
-                price:part.trim()
-            };
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            document.getElementById('themeBtn').innerText = isDark ? '☀️' : '🌙';
         }
 
-        return {
-            size:part.substring(0, separatorIndex).trim(),
-            price:part.substring(separatorIndex + 1).trim()
-        };
-    });
+        let isCounterRunning = false;
+        function startCreativeCounter() {
+            if (isCounterRunning) return;
+            isCounterRunning = true;
+            const counterEl = document.getElementById('loadPercentage');
+            const barFill = document.getElementById('progressBarFill');
+            let count = 0;
+            const duration = 2500; 
+            const intervalTime = duration / 100;
 
-    return {
-        price:variants.length
-            ? variants[0].price
-            : "0",
-
-        variants:variants.length
-            ? variants
-            : null
-    };
-}
-
-/* =========================================
-   جلب المنيو من Google Sheets
-========================================= */
-
-async function fetchMenuFromSheet(retries = 3) {
-    try {
-        const url =
-            GOOGLE_SHEET_CSV_URL +
-            "&cacheBust=" +
-            Date.now();
-
-        const response = await fetch(url, {
-            method:"GET",
-            cache:"no-store"
-        });
-
-        if (!response.ok) {
-            throw new Error(
-                "HTTP Error: " + response.status
-            );
-        }
-
-        const text = await response.text();
-
-        if (!text || !text.trim()) {
-            throw new Error("الشيت رجع بيانات فارغة");
-        }
-
-        /*
-           اكتشاف إن جوجل رجعت صفحة HTML
-           بدل ملف CSV
-        */
-        if (
-            text.trim().startsWith("<!DOCTYPE") ||
-            text.trim().startsWith("<html") ||
-            text.includes("<title>Google")
-        ) {
-            throw new Error(
-                "الرابط يرجع HTML وليس CSV. راجع نشر الشيت."
-            );
-        }
-
-        const rows = parseCSV(text);
-
-        if (rows.length < 2) {
-            throw new Error(
-                "الشيت فارغ أو لا يحتوي على أصناف."
-            );
-        }
-
-        const items = [];
-
-        /*
-           الصف الأول عناوين الأعمدة
-           بداية الأصناف من الصف الثاني
-        */
-        for (let i = 1; i < rows.length; i++) {
-            const cols = rows[i];
-
-            const category =
-                (cols[0] || "").trim();
-
-            const name =
-                (cols[1] || "").trim();
-
-            const desc =
-                (cols[2] || "").trim();
-
-            const priceStr =
-                (cols[3] || "0").trim();
-
-            const imgName =
-                (cols[4] || "").trim();
-
-            if (!name) continue;
-
-            const parsedPrice =
-                parsePrice(priceStr);
-
-            let imageUrl = DEFAULT_IMG;
-
-            if (imgName) {
-                if (
-                    imgName.startsWith("http://") ||
-                    imgName.startsWith("https://")
-                ) {
-                    imageUrl = imgName;
+            const timer = setInterval(() => {
+                count++;
+                if (count <= 100) {
+                    if (counterEl) counterEl.innerText = count;
+                    if (barFill) barFill.style.width = count + '%';
                 } else {
-                    imageUrl =
-                        IMAGES_PATH +
-                        encodeURIComponent(imgName);
+                    clearInterval(timer);
                 }
-            }
+            }, intervalTime);
+        }
 
-            items.push({
-                id:"item_" + i,
-                category:category || "عام",
-                name:name,
-                desc:desc,
-                img:imageUrl,
-                price:parsedPrice.price,
-                variants:parsedPrice.variants
+        // دالة قراءة المنيو باستخدام مكتبة PapaParse
+        function fetchMenuFromSheet() {
+            return new Promise((resolve, reject) => {
+                // إضافة &t= لكسر الكاش
+                const url = GOOGLE_SHEET_CSV_URL + "&t=" + new Date().getTime();
+                
+                Papa.parse(url, {
+                    download: true,
+                    header: false, // الداتا من غير عناوين
+                    skipEmptyLines: true,
+                    complete: function(results) {
+                        const items = [];
+                        // بنبدأ من index 1 عشان نتخطى صف العناوين
+                        for (let i = 1; i < results.data.length; i++) {
+                            const row = results.data[i];
+                            if (row.length >= 4 && row[1]) {
+                                const category = row[0] ? row[0].trim() : 'عام';
+                                const name = row[1] ? row[1].trim() : '';
+                                const desc = row[2] ? row[2].trim() : '';
+                                const priceStr = row[3] ? row[3].trim() : '0';
+                                const imgName = row[4] ? row[4].trim() : '';
+
+                                let variants = null;
+                                let basePrice = priceStr;
+
+                                if (priceStr.includes(':') || priceStr.includes('|')) {
+                                    const parts = priceStr.split('|');
+                                    variants = parts.map(part => {
+                                        const [size, price] = part.split(':');
+                                        return { size: size ? size.trim() : '', price: price ? price.trim() : '0' };
+                                    });
+                                    basePrice = variants[0].price;
+                                }
+
+                                items.push({
+                                    id: "item_" + i,
+                                    category: category,
+                                    name: name,
+                                    desc: desc,
+                                    img: imgName ? IMAGES_PATH + imgName : DEFAULT_IMG,
+                                    price: basePrice,
+                                    variants: variants
+                                });
+                            }
+                        }
+                        resolve(items);
+                    },
+                    error: function(err) {
+                        reject(err);
+                    }
+                });
             });
         }
 
-        if (!items.length) {
-            throw new Error(
-                "لم يتم العثور على أصناف صالحة داخل الشيت."
-            );
-        }
-
-        return items;
-
-    } catch (error) {
-        console.error(
-            "خطأ تحميل Google Sheet:",
-            error
-        );
-
-        if (retries > 0) {
-            await new Promise(resolve =>
-                setTimeout(resolve, 1500)
-            );
-
-            return fetchMenuFromSheet(retries - 1);
-        }
-
-        return null;
-    }
-}
-
-/* =========================================
-   تحميل المنيو والكاش
-========================================= */
-
-async function loadMenu(isFirstLoad = true) {
-    const menuElement =
-        document.getElementById("menuList");
-
-    if (isFirstLoad) {
-        startCreativeCounter();
-
-        menuElement.innerHTML = `
-            <div class="status-screen">
-                <div class="spinner"></div>
-                <h3>جاري تحميل المنيو...</h3>
-                <p>برجاء الانتظار</p>
-            </div>
-        `;
-    }
-
-    const freshData =
-        await fetchMenuFromSheet();
-
-    if (freshData && freshData.length > 0) {
-        menuData = freshData;
-
-        try {
-            localStorage.setItem(
-                "kababgy_cached_menu",
-                JSON.stringify(menuData)
-            );
-        } catch (e) {
-            console.warn("تعذر حفظ الكاش", e);
-        }
-
-        renderNav();
-    }
-
-    else {
-        let cachedData = null;
-
-        try {
-            const cached =
-                localStorage.getItem("kababgy_cached_menu");
-
-            if (cached) {
-                cachedData = JSON.parse(cached);
+        async function loadMenu(isFirstLoad = true) {
+            if (isFirstLoad) {
+                startCreativeCounter();
+                document.getElementById('menuList').innerHTML = `
+                    <div class="status-screen">
+                        <div class="spinner"></div>
+                        <h3>جاري تحميل المنيو...</h3>
+                    </div>
+                `;
             }
-        } catch (e) {
-            console.error("خطأ في الكاش:", e);
+
+            try {
+                const freshData = await fetchMenuFromSheet();
+                
+                if (freshData && freshData.length > 0) {
+                    menuData = freshData;
+                    localStorage.setItem('kababgy_cached_menu', JSON.stringify(menuData)); // كاش
+                    renderNav();
+                } else {
+                    throw new Error("لا توجد بيانات في الشيت");
+                }
+            } catch (error) {
+                console.error("خطأ في التحميل:", error);
+                const cachedData = localStorage.getItem('kababgy_cached_menu');
+                if (cachedData) {
+                    menuData = JSON.parse(cachedData);
+                    renderNav();
+                } else {
+                    document.getElementById('menuList').innerHTML = `
+                        <div class="status-screen">
+                            <h3 style="color: #d32f2f;">عذراً، تعذر تحميل المنيو</h3>
+                            <p>تأكد من اتصالك بالإنترنت أو من صحة لينك الشيت.</p>
+                            <button class="retry-btn" onclick="loadMenu(true)">🔄 إعادة المحاولة</button>
+                        </div>
+                    `;
+                }
+            }
+
+            if (isFirstLoad) {
+                setTimeout(() => {
+                    const splash = document.getElementById('splash-screen');
+                    splash.classList.add('splash-hidden');
+                    setTimeout(() => { splash.style.display = 'none'; }, 500);
+                }, 2500);
+
+                // تحديث صامت كل 30 ثانية
+                if(fetchInterval) clearInterval(fetchInterval);
+                fetchInterval = setInterval(() => {
+                    loadMenu(false);
+                }, 30000);
+            }
         }
 
-        if (
-            Array.isArray(cachedData) &&
-            cachedData.length > 0
-        ) {
-            menuData = cachedData;
-            renderNav();
+        function listenToBranchMenuStatus() {
+            if (menuUnsubscribe) menuUnsubscribe();
+            const { doc, onSnapshot } = window.firebaseModules;
+            const db = window.db;
 
-            console.warn(
-                "تم عرض نسخة المنيو المحفوظة."
-            );
+            menuUnsubscribe = onSnapshot(doc(db, "menu_status", singleBranchData.id), (docSnap) => {
+                if (docSnap.exists()) {
+                    itemStatusMap = docSnap.data();
+                } else {
+                    itemStatusMap = {};
+                }
+                if (menuData.length > 0 && currentActiveCategory) {
+                    filterCat(currentActiveCategory);
+                }
+            });
         }
 
-        else {
-            menuElement.innerHTML = `
-                <div class="status-screen">
-                    <h3 style="color:#d32f2f">
-                        عذراً، تعذر تحميل المنيو
-                    </h3>
+        function listenToContactsSettings() {
+            const { doc, onSnapshot } = window.firebaseModules;
+            const db = window.db;
 
-                    <p>
-                        تأكد من اتصال الإنترنت،
-                        ومن أن شيت Google منشور بصيغة CSV.
-                    </p>
+            onSnapshot(doc(db, "settings", "contacts"), (docSnap) => {
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    if (data.branches && data.branches.length > 0) {
+                        const bUpdated = data.branches[0];
+                        singleBranchData.orderPhone = bUpdated.orderPhone || singleBranchData.orderPhone;
+                        singleBranchData.displayPhone1 = bUpdated.displayPhone1 || singleBranchData.displayPhone1;
+                        singleBranchData.displayPhone2 = bUpdated.displayPhone2 || singleBranchData.displayPhone2;
+                        singleBranchData.complaintPhone = bUpdated.complaintPhone || singleBranchData.complaintPhone;
+                    }
+                    renderFooterBranches();
+                    renderFooterComplaints();
+                }
+            });
+        }
 
-                    <button class="retry-btn"
-                            onclick="loadMenu(true)">
-                        🔄 إعادة المحاولة
-                    </button>
+        function renderFooterComplaints() {
+            const container = document.getElementById('footerComplaintsContainer');
+            if (!container) return;
+            container.innerHTML = `
+                <div class="complaints-box">
+                    <div class="complaints-title"><span>⚠️</span><span>قسم الشكاوى والمقترحات</span></div>
+                    <a href="tel:${singleBranchData.complaintPhone}" class="complaints-number"><span>📞</span><span>${singleBranchData.complaintPhone}</span></a>
                 </div>
             `;
         }
-    }
 
-    if (isFirstLoad) {
-        setTimeout(() => {
-            const splash =
-                document.getElementById("splash-screen");
-
-            if (splash) {
-                splash.classList.add("splash-hidden");
-
-                setTimeout(() => {
-                    splash.style.display = "none";
-                }, 500);
-            }
-        }, 3000);
-
-        if (fetchInterval) {
-            clearInterval(fetchInterval);
-        }
-
-        fetchInterval = setInterval(() => {
-            loadMenu(false);
-        }, 30000);
-    }
-}
-
-/* =========================================
-   Firebase - حالة الأصناف
-========================================= */
-
-function listenToBranchMenuStatus() {
-    if (!window.firebaseModules || !window.db) {
-        console.warn("Firebase غير جاهز");
-        return;
-    }
-
-    if (menuUnsubscribe) {
-        menuUnsubscribe();
-    }
-
-    const { doc, onSnapshot } =
-        window.firebaseModules;
-
-    menuUnsubscribe = onSnapshot(
-        doc(
-            window.db,
-            "menu_status",
-            singleBranchData.id
-        ),
-
-        snap => {
-            itemStatusMap =
-                snap.exists() ? snap.data() : {};
-
-            if (
-                menuData.length &&
-                currentActiveCategory
-            ) {
-                filterCat(currentActiveCategory);
-            }
-        },
-
-        error => {
-            console.error(
-                "خطأ متابعة حالة الأصناف:",
-                error
-            );
-        }
-    );
-}
-
-/* =========================================
-   Firebase - أرقام المطعم
-========================================= */
-
-function listenToContactsSettings() {
-    if (!window.firebaseModules || !window.db) {
-        return;
-    }
-
-    if (contactsUnsubscribe) {
-        contactsUnsubscribe();
-    }
-
-    const { doc, onSnapshot } =
-        window.firebaseModules;
-
-    contactsUnsubscribe = onSnapshot(
-        doc(window.db, "settings", "contacts"),
-
-        snap => {
-            if (snap.exists()) {
-                const data = snap.data();
-
-                if (
-                    Array.isArray(data.branches) &&
-                    data.branches.length > 0
-                ) {
-                    const branch = data.branches[0];
-
-                    singleBranchData.orderPhone =
-                        branch.orderPhone ||
-                        singleBranchData.orderPhone;
-
-                    singleBranchData.displayPhone1 =
-                        branch.displayPhone1 ||
-                        singleBranchData.displayPhone1;
-
-                    singleBranchData.displayPhone2 =
-                        branch.displayPhone2 ||
-                        singleBranchData.displayPhone2;
-
-                    singleBranchData.complaintPhone =
-                        branch.complaintPhone ||
-                        singleBranchData.complaintPhone;
-                }
-            }
-
-            renderFooterBranches();
-            renderFooterComplaints();
-        },
-
-        error => {
-            console.error(
-                "خطأ متابعة إعدادات الأرقام:",
-                error
-            );
-
-            renderFooterBranches();
-            renderFooterComplaints();
-        }
-    );
-}
-
-/* =========================================
-   تشغيل Firebase بعد جاهزيته
-========================================= */
-
-window.addEventListener("firebase-ready", () => {
-    firebaseReady = true;
-
-    listenToBranchMenuStatus();
-    listenToContactsSettings();
-});
-
-window.addEventListener("firebase-error", event => {
-    console.error(
-        "Firebase initialization failed:",
-        event.detail
-    );
-});
-
-/* =========================================
-   عرض الفوتر
-========================================= */
-
-function renderFooterBranches() {
-    const container =
-        document.getElementById("footerBranchesContainer");
-
-    if (!container) return;
-
-    container.innerHTML = `
-        <div class="branch-item">
-            <strong>
-                📍 ${escapeHTML(singleBranchData.name)}:
-            </strong>
-
-            ${escapeHTML(singleBranchData.address)}<br>
-
-            📞 ${escapeHTML(singleBranchData.displayPhone1)}
-            -
-            ${escapeHTML(singleBranchData.displayPhone2)}
-        </div>
-    `;
-}
-
-function renderFooterComplaints() {
-    const container =
-        document.getElementById("footerComplaintsContainer");
-
-    if (!container) return;
-
-    const phone =
-        singleBranchData.complaintPhone;
-
-    container.innerHTML = `
-        <div class="complaints-box">
-            <div class="complaints-title">
-                <span>⚠️</span>
-                <span>قسم الشكاوى والمقترحات</span>
-            </div>
-
-            <a href="tel:${escapeAttribute(phone)}"
-               class="complaints-number">
-                <span>📞</span>
-                <span>${escapeHTML(phone)}</span>
-            </a>
-        </div>
-    `;
-}
-
-/* =========================================
-   عرض الأقسام
-========================================= */
-
-function renderNav() {
-    const categories = [
-        ...new Set(
-            menuData
-                .map(item => item.category)
-                .filter(category => category)
-        )
-    ];
-
-    if (!categories.length) {
-        return;
-    }
-
-    if (
-        !currentActiveCategory ||
-        !categories.includes(currentActiveCategory)
-    ) {
-        currentActiveCategory = categories[0];
-    }
-
-    const nav =
-        document.getElementById("catNav");
-
-    nav.innerHTML = categories.map(category => `
-        <div class="cat-item ${
-            category === currentActiveCategory
-                ? "active"
-                : ""
-        }"
-        data-category="${escapeAttribute(category)}"
-        onclick="filterCatByElement(this)">
-
-            <div class="cat-img-box">
-                <img src="${IMAGES_PATH}${encodeURIComponent(category)}.jpg"
-                     alt="${escapeAttribute(category)}"
-                     onerror="this.src='${DEFAULT_IMG}'">
-            </div>
-
-            <span>${escapeHTML(category)}</span>
-        </div>
-    `).join("");
-
-    filterCat(currentActiveCategory);
-}
-
-function filterCatByElement(element) {
-    filterCat(
-        element.dataset.category,
-        element
-    );
-}
-
-/* =========================================
-   عرض الأصناف حسب القسم
-========================================= */
-
-function filterCat(category, element) {
-    currentActiveCategory = category;
-
-    document.querySelectorAll(".cat-item")
-        .forEach(button => {
-            if (
-                button.dataset.category === category
-            ) {
-                button.classList.add("active");
-
-                if (element) {
-                    button.scrollIntoView({
-                        behavior:"smooth",
-                        inline:"center",
-                        block:"nearest"
-                    });
-                }
-            } else {
-                button.classList.remove("active");
-            }
+        window.addEventListener('firebase-ready', async () => {
+            listenToBranchMenuStatus();
+            listenToContactsSettings();
         });
 
-    const filteredItems =
-        menuData.filter(
-            item => item.category === category
-        );
+        function renderFooterBranches() {
+            document.getElementById('footerBranchesContainer').innerHTML = `
+                <div class="branch-item">
+                    <strong>📍 ${singleBranchData.name}:</strong> ${singleBranchData.address}<br>
+                    📞 ${singleBranchData.displayPhone1} - ${singleBranchData.displayPhone2}
+                </div>
+            `;
+        }
 
-    const menuElement =
-        document.getElementById("menuList");
+        function renderNav() {
+            const uniqueCats = [...new Set(menuData.map(item => item.category))];
+            if (uniqueCats.length === 0) return;
 
-    menuElement.innerHTML =
-        filteredItems.map(item => {
-            const enabled =
-                itemStatusMap[item.name] !== false;
+            if (!currentActiveCategory || !uniqueCats.includes(currentActiveCategory)) {
+                currentActiveCategory = uniqueCats[0];
+            }
 
-            const disabledClass =
-                enabled ? "" : "disabled-item";
+            document.getElementById('catNav').innerHTML = uniqueCats.map(cat => `
+                <div class="cat-item ${cat === currentActiveCategory ? 'active' : ''}" onclick="filterCat('${cat}', this)">
+                    <div class="cat-img-box"><img src="${IMAGES_PATH}${cat}.jpg" alt="${cat}" onerror="this.src='${DEFAULT_IMG}'"></div>
+                    <span>${cat}</span>
+                </div>
+            `).join('');
+            
+            filterCat(currentActiveCategory);
+        }
 
-            let priceHtml = "";
+        function filterCat(cat, el) {
+            currentActiveCategory = cat;
 
-            if (
-                Array.isArray(item.variants) &&
-                item.variants.length > 0
-            ) {
-                priceHtml = `
+            const allCatItems = document.querySelectorAll('.cat-item');
+            allCatItems.forEach(b => {
+                const label = b.querySelector('span');
+                if (label && label.innerText.trim() === cat.trim()) {
+                    b.classList.add('active');
+                    if (el) b.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                } else {
+                    b.classList.remove('active');
+                }
+            });
+            
+            document.getElementById('menuList').innerHTML = menuData.filter(i => i.category === cat).map((item, idx) => {
+                let isEnabled = itemStatusMap[item.name] !== false;
+                let disabledClass = isEnabled ? '' : 'disabled-item';
+
+                let priceHtml = '';
+                if (item.variants && item.variants.length > 0) {
+                    priceHtml = `
                     <div class="price-side-multi">
-                        ${item.variants.map(variant => `
+                        ${item.variants.map(v => `
                             <div class="price-badge-multi">
-                                <span class="price-size-multi">
-                                    ${escapeHTML(variant.size)}
-                                </span>
-
-                                <span class="price-val-multi">
-                                    ${escapeHTML(variant.price)}
-                                </span>
+                                <span class="price-size-multi">${v.size}</span>
+                                <span class="price-val-multi">${v.price}</span>
                             </div>
-                        `).join("")}
-                    </div>
-                `;
-            }
-
-            else {
-                priceHtml = `
+                        `).join('')}
+                    </div>`;
+                } else {
+                    priceHtml = `
                     <div class="price-side">
-                        <span class="price-val">
-                            ${escapeHTML(item.price)}
-                        </span>
-
+                        <span class="price-val">${item.price}</span>
                         <span class="price-curr">ج.م</span>
-                    </div>
-                `;
-            }
+                    </div>`;
+                }
 
-            return `
+                return `
                 <div class="food-card ${disabledClass}">
-
                     <div class="item-img-box">
-                        <img src="${escapeAttribute(item.img)}"
-                             alt="${escapeAttribute(item.name)}"
-                             loading="lazy"
-                             onerror="this.src='${DEFAULT_IMG}'">
+                        <img src="${item.img}" alt="${item.name}" loading="lazy" onerror="this.src='${DEFAULT_IMG}'">
                     </div>
-
                     <div class="food-info">
                         <div>
-                            <span class="food-name">
-                                ${escapeHTML(item.name)}
-                            </span>
-
-                            ${
-                                !enabled
-                                ? '<span class="not-available-badge">غير متوفر</span>'
-                                : ""
-                            }
-
-                            ${
-                                item.desc
-                                ? `<p class="food-desc">${escapeHTML(item.desc)}</p>`
-                                : ""
-                            }
+                            <span class="food-name">${item.name}</span>
+                            ${!isEnabled ? '<span class="not-available-badge">غير متوفر</span>' : ''}
+                            ${item.desc ? `<p class="food-desc">${item.desc}</p>` : ''}
                         </div>
                     </div>
-
                     ${priceHtml}
-
-                </div>
-            `;
-        }).join("");
-}
-
-/* =========================================
-   لوحة الإدارة
-========================================= */
-
-function openAdminPanel() {
-    document.getElementById("adminPassInput").value = "";
-
-    document.getElementById("adminAuthView").style.display =
-        "block";
-
-    document.getElementById("adminDashboardView").style.display =
-        "none";
-
-    document.getElementById("adminModal").style.display =
-        "flex";
-}
-
-function closeAdminPanel() {
-    document.getElementById("adminModal").style.display =
-        "none";
-}
-
-function openFloatingModal(modalId) {
-    const modal =
-        document.getElementById(modalId);
-
-    if (!modal) return;
-
-    modal.style.display = "flex";
-
-    if (modalId === "statusModal") {
-        fetchAdminBranchItems();
-    }
-
-    if (modalId === "contactsModal") {
-        populateContactsAdminFields();
-    }
-}
-
-function closeFloatingModal(modalId) {
-    const modal =
-        document.getElementById(modalId);
-
-    if (modal) {
-        modal.style.display = "none";
-    }
-}
-
-/* =========================================
-   تعبئة حقول الأرقام
-========================================= */
-
-function populateContactsAdminFields() {
-    document.getElementById("edit_order_phone").value =
-        singleBranchData.orderPhone.replace(/^20/, "0");
-
-    document.getElementById("edit_display_phone1").value =
-        singleBranchData.displayPhone1;
-
-    document.getElementById("edit_display_phone2").value =
-        singleBranchData.displayPhone2;
-
-    document.getElementById("edit_complaint_phone").value =
-        singleBranchData.complaintPhone;
-}
-
-/* =========================================
-   حفظ أرقام المطعم
-========================================= */
-
-async function saveContactsToFirebase() {
-    if (!window.firebaseModules || !window.db) {
-        alert("Firebase غير متصل حالياً.");
-        return;
-    }
-
-    function formatWaPhone(phone) {
-        let pure =
-            String(phone).replace(/[^0-9]/g, "");
-
-        if (pure.startsWith("0")) {
-            return "2" + pure;
+                </div>`;
+            }).join('');
         }
 
-        if (
-            !pure.startsWith("20") &&
-            pure.length === 11
-        ) {
-            return "2" + pure;
+        function openAdminPanel() {
+            document.getElementById('adminPassInput').value = '';
+            document.getElementById('adminAuthView').style.display = 'block';
+            document.getElementById('adminDashboardView').style.display = 'none';
+            document.getElementById('adminModal').style.display = 'flex';
         }
 
-        return pure;
-    }
-
-    const updatedBranch = {
-        id:singleBranchData.id,
-
-        orderPhone:formatWaPhone(
-            document.getElementById("edit_order_phone")
-                .value.trim()
-        ),
-
-        displayPhone1:
-            document.getElementById("edit_display_phone1")
-                .value.trim(),
-
-        displayPhone2:
-            document.getElementById("edit_display_phone2")
-                .value.trim(),
-
-        complaintPhone:
-            document.getElementById("edit_complaint_phone")
-                .value.trim()
-    };
-
-    try {
-        const { doc, setDoc } =
-            window.firebaseModules;
-
-        await setDoc(
-            doc(window.db, "settings", "contacts"),
-            {
-                branches:[updatedBranch],
-                lastUpdated:Date.now()
+        function closeAdminPanel() { document.getElementById('adminModal').style.display = 'none'; }
+        
+        function openFloatingModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.style.display = 'flex';
+                if (modalId === 'statusModal') fetchAdminBranchItems();
+                if (modalId === 'contactsModal') populateContactsAdminFields();
             }
-        );
-
-        alert("✅ تم حفظ وتحديث الأرقام بنجاح!");
-
-        closeFloatingModal("contactsModal");
-
-    } catch (error) {
-        console.error(
-            "Contacts save error:",
-            error
-        );
-
-        alert(
-            "حدث خطأ أثناء حفظ الأرقام. " +
-            "تأكد من صلاحيات Firebase."
-        );
-    }
-}
-
-/* =========================================
-   جلب أصناف لوحة الإدارة
-========================================= */
-
-async function fetchAdminBranchItems() {
-    const container =
-        document.getElementById("adminItemsList");
-
-    if (!window.firebaseModules || !window.db) {
-        container.innerHTML =
-            "Firebase غير متصل.";
-
-        return;
-    }
-
-    const { doc, getDoc } =
-        window.firebaseModules;
-
-    try {
-        const snap = await getDoc(
-            doc(
-                window.db,
-                "menu_status",
-                singleBranchData.id
-            )
-        );
-
-        adminBranchStatusMap =
-            snap.exists() ? snap.data() : {};
-
-        renderAdminItemsList();
-
-    } catch (error) {
-        console.error(
-            "Admin items error:",
-            error
-        );
-
-        container.innerHTML =
-            "تعذر تحميل الأصناف. راجع صلاحيات Firebase.";
-    }
-}
-
-/* =========================================
-   التحقق من كلمة مرور الإدارة
-========================================= */
-
-async function verifyAdminPassword() {
-    const inputPass =
-        document.getElementById("adminPassInput")
-            .value.trim();
-
-    if (!inputPass) {
-        alert("يرجى إدخال كلمة المرور");
-        return;
-    }
-
-    if (!window.firebaseModules || !window.db) {
-        alert("Firebase غير متصل.");
-        return;
-    }
-
-    try {
-        const { doc, getDoc } =
-            window.firebaseModules;
-
-        const passDoc = await getDoc(
-            doc(window.db, "settings", "password")
-        );
-
-        const correctPass =
-            passDoc.exists()
-                ? String(passDoc.data().value).trim()
-                : "1234";
-
-        if (inputPass === correctPass) {
-            document.getElementById("adminPassInput").value = "";
-
-            document.getElementById("adminAuthView").style.display =
-                "none";
-
-            document.getElementById("adminDashboardView").style.display =
-                "block";
-
-            fetchAdminBranchItems();
+        }
+        
+        function closeFloatingModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) modal.style.display = 'none';
         }
 
-        else {
-            alert("كلمة المرور غير صحيحة!");
+        function populateContactsAdminFields() {
+            document.getElementById('edit_order_phone').value = singleBranchData.orderPhone.replace(/^20/, '0');
+            document.getElementById('edit_display_phone1').value = singleBranchData.displayPhone1;
+            document.getElementById('edit_display_phone2').value = singleBranchData.displayPhone2;
+            document.getElementById('edit_complaint_phone').value = singleBranchData.complaintPhone;
         }
 
-    } catch (error) {
-        console.error(
-            "Password verification error:",
-            error
-        );
+        async function saveContactsToFirebase() {
+            const formatWaPhone = (p) => {
+                let pure = p.replace(/[^0-9]/g, '');
+                if (pure.startsWith('0')) return '2' + pure;
+                if (!pure.startsWith('20') && pure.length === 11) return '2' + pure;
+                return pure;
+            };
 
-        alert("حدث خطأ في الاتصال بقاعدة البيانات.");
-    }
-}
+            const updatedBranch = { 
+                id: singleBranchData.id, 
+                orderPhone: formatWaPhone(document.getElementById('edit_order_phone').value.trim()), 
+                displayPhone1: document.getElementById('edit_display_phone1').value.trim(),
+                displayPhone2: document.getElementById('edit_display_phone2').value.trim(),
+                complaintPhone: document.getElementById('edit_complaint_phone').value.trim()
+            };
 
-/* =========================================
-   عرض الأصناف داخل الإدارة
-========================================= */
+            try {
+                const { doc, setDoc } = window.firebaseModules;
+                const db = window.db;
+                await setDoc(doc(db, "settings", "contacts"), { branches: [updatedBranch], lastUpdated: Date.now() });
+                alert("✅ تم حفظ وتحديث كافة الأرقام بنجاح!");
+                closeFloatingModal('contactsModal');
+            } catch (err) { alert("حدث خطأ أثناء حفظ الأرقام"); }
+        }
 
-function renderAdminItemsList() {
-    const container =
-        document.getElementById("adminItemsList");
+        let adminBranchStatusMap = {};
 
-    if (!menuData.length) {
-        container.innerHTML = `
-            <p style="text-align:center;padding:20px">
-                لا توجد أصناف.
-            </p>
-        `;
+        async function fetchAdminBranchItems() {
+            const { doc, getDoc } = window.firebaseModules;
+            const db = window.db;
+            try {
+                const docSnap = await getDoc(doc(db, "menu_status", singleBranchData.id));
+                adminBranchStatusMap = docSnap.exists() ? docSnap.data() : {};
+                renderAdminItemsList();
+            } catch (e) { console.error("خطأ:", e); }
+        }
 
-        return;
-    }
+        async function verifyAdminPassword() {
+            const inputPass = document.getElementById('adminPassInput').value.trim();
+            if (!inputPass) return alert("يرجى إدخال كلمة المرور");
 
-    container.innerHTML =
-        menuData.map(item => {
-            const enabled =
-                adminBranchStatusMap[item.name] !== false;
+            try {
+                const { doc, getDoc } = window.firebaseModules;
+                const db = window.db;
+                const passDoc = await getDoc(doc(db, "settings", "password"));
+                const correctPass = passDoc.exists() ? String(passDoc.data().value).trim() : "1234";
 
-            return `
+                if (inputPass === correctPass) {
+                    document.getElementById('adminPassInput').value = '';
+                    document.getElementById('adminAuthView').style.display = 'none';
+                    document.getElementById('adminDashboardView').style.display = 'block';
+                    fetchAdminBranchItems();
+                } else { alert("كلمة المرور غير صحيحة!"); }
+            } catch (e) { alert("حدث خطأ في الاتصال"); }
+        }
+
+        function renderAdminItemsList() {
+            const container = document.getElementById('adminItemsList');
+            if (menuData.length === 0) {
+                container.innerHTML = '<p style="text-align:center; padding:20px;">لا توجد أصناف.</p>';
+                return;
+            }
+            container.innerHTML = menuData.map(item => {
+                let isEnabled = adminBranchStatusMap[item.name] !== false;
+                const safeName = item.name.replace(/'/g, "\\'");
+                return `
                 <div class="switch-row">
-
-                    <span class="switch-label">
-                        ${escapeHTML(item.name)}
-                        (${escapeHTML(item.category)})
-                    </span>
-
+                    <span class="switch-label">${item.name} (${item.category})</span>
                     <label class="switch">
-                        <input type="checkbox"
-                               ${enabled ? "checked" : ""}
-                               data-name="${escapeAttribute(item.name)}"
-                               onchange="toggleItemStatusByInput(this)">
-
+                        <input type="checkbox" ${isEnabled ? 'checked' : ''} onchange="toggleItemStatus('${safeName}', this.checked)">
                         <span class="slider"></span>
                     </label>
+                </div>`;
+            }).join('');
+        }
 
-                </div>
-            `;
-        }).join("");
-}
+        async function toggleItemStatus(itemName, status) {
+            adminBranchStatusMap[itemName] = status;
+            try {
+                const { doc, setDoc } = window.firebaseModules;
+                await setDoc(doc(window.db, "menu_status", singleBranchData.id), adminBranchStatusMap, { merge: true });
+            } catch (e) { console.error("خطأ:", e); }
+        }
 
-/* =========================================
-   تغيير صنف منفرد
-========================================= */
+        async function setAllItemsStatus(status) {
+            menuData.forEach(item => { adminBranchStatusMap[item.name] = status; });
+            try {
+                const { doc, setDoc } = window.firebaseModules;
+                await setDoc(doc(window.db, "menu_status", singleBranchData.id), adminBranchStatusMap);
+                renderAdminItemsList();
+            } catch (e) { console.error("خطأ:", e); }
+        }
 
-function toggleItemStatusByInput(input) {
-    const itemName =
-        input.dataset.name;
-
-    const status =
-        input.checked;
-
-    toggleItemStatus(itemName, status);
-}
-
-async function toggleItemStatus(itemName, status) {
-    if (!window.firebaseModules || !window.db) {
-        alert("Firebase غير متصل.");
-        return;
-    }
-
-    adminBranchStatusMap[itemName] = status;
-
-    try {
-        const { doc, setDoc } =
-            window.firebaseModules;
-
-        await setDoc(
-            doc(
-                window.db,
-                "menu_status",
-                singleBranchData.id
-            ),
-            adminBranchStatusMap,
-            { merge:true }
-        );
-
-    } catch (error) {
-        console.error(
-            "Toggle item status error:",
-            error
-        );
-
-        alert(
-            "تعذر حفظ حالة الصنف. " +
-            "راجع صلاحيات Firebase."
-        );
-
-        fetchAdminBranchItems();
-    }
-}
-
-/* =========================================
-   تشغيل/إيقاف جميع الأصناف
-========================================= */
-
-async function setAllItemsStatus(status) {
-    if (!window.firebaseModules || !window.db) {
-        alert("Firebase غير متصل.");
-        return;
-    }
-
-    menuData.forEach(item => {
-        adminBranchStatusMap[item.name] = status;
-    });
-
-    try {
-        const { doc, setDoc } =
-            window.firebaseModules;
-
-        await setDoc(
-            doc(
-                window.db,
-                "menu_status",
-                singleBranchData.id
-            ),
-            adminBranchStatusMap,
-            { merge:true }
-        );
-
-        renderAdminItemsList();
-
-    } catch (error) {
-        console.error(
-            "Set all item status error:",
-            error
-        );
-
-        alert(
-            "تعذر تحديث جميع الأصناف. " +
-            "راجع صلاحيات Firebase."
-        );
-    }
-}
-
-/* =========================================
-   تشغيل التطبيق
-========================================= */
-
-renderFooterBranches();
-renderFooterComplaints();
-
-loadMenu(true);
-</script>
-
+        // بدء التشغيل
+        loadMenu(true);
+    </script>
 </body>
 </html>
