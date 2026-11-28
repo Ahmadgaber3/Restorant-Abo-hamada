@@ -39,7 +39,7 @@
             background-image: radial-gradient(circle, rgba(93, 64, 55, 0.15) 0%, rgba(0, 0, 0, 0.1) 100%), url('images/splash-bg.jpg');
             background-size: cover; background-position: center; background-repeat: no-repeat;
             z-index: 9999; display: flex; justify-content: center; align-items: flex-end;
-            padding: 0 20px 190px 20px; transition: 0.6s ease-out; filter: brightness(105%) contrast(100%);
+            padding: 0 20px 190px 20px; transition: 0.5s ease-out; filter: brightness(105%) contrast(100%);
         }
         
         .loader-content { text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; max-width: 360px; padding: 0 15px; }
@@ -47,6 +47,7 @@
         .loading-bar span { display: block; width: 0%; height: 100%; background: var(--accent); border-radius: 10px; transition: width 0.03s linear; }
         .creative-counter { font-size: 1.2rem; font-weight: 900; color: #ffffff; background: rgba(62, 39, 35, 0.85); padding: 10px 24px; border-radius: 35px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3); border: 1.5px solid rgba(255, 255, 255, 0.4); }
         .creative-counter span { color: #D7CCC8; font-variant-numeric: tabular-nums; font-size: 1.25rem; }
+        
         .splash-hidden { transform: translateY(-100%); opacity: 0; pointer-events: none; }
 
         /* الهيدر */
@@ -73,7 +74,7 @@
         .cat-item.active span { color: var(--accent); }
         
         /* التصميم الجديد للكارت */
-        .menu-list { padding: 15px; max-width: 600px; margin: auto; }
+        .menu-list { padding: 15px; max-width: 600px; margin: auto; min-height: 50vh; }
         .food-card { background: var(--white); border-radius: 16px; margin-bottom: 12px; display: flex; padding: 12px; gap: 10px; align-items: center; box-shadow: 0 3px 12px var(--card-shadow); border: 1px solid var(--border-color); }
         .food-card.disabled-item { opacity: 0.6; filter: grayscale(0.5); }
         .item-img-box { width: 90px; height: 90px; border-radius: 12px; overflow: hidden; background: #f9f9f9; flex-shrink: 0; border: 1px solid #eee; }
@@ -146,6 +147,8 @@
         .pass-form input { width: 100%; padding: 14px; border-radius: 14px; border: 1px solid var(--border-color); background: var(--bg); color: var(--main-text); margin-bottom: 12px; font-size: 0.95rem; text-align: center; }
         .pass-form button { width: 100%; padding: 14px; border-radius: 14px; border: none; background: var(--accent); color: white; font-weight: 800; cursor: pointer; }
         .current-logged-branch-badge { background: rgba(93, 64, 55, 0.12); color: var(--accent); border: 1.5px solid var(--accent); border-radius: 12px; padding: 8px 12px; font-size: 0.85rem; font-weight: 800; margin-bottom: 14px; display: flex; align-items: center; justify-content: center; }
+        
+        .loading-text { text-align: center; padding: 40px 20px; font-weight: 800; color: var(--desc-text); font-size: 1rem; }
     </style>
 </head>
 <body>
@@ -178,7 +181,9 @@
         <div class="category-nav" id="catNav"></div>
     </header>
 
-    <div id="menuList" class="menu-list"></div>
+    <div id="menuList" class="menu-list">
+        <!-- سيتم تحميل الأصناف هنا -->
+    </div>
 
     <!-- لوحة التحكم -->
     <div class="admin-modal" id="adminModal" onclick="if(event.target==this) closeAdminPanel()">
@@ -288,7 +293,6 @@
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
         import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
-        // ✅ إعدادات Firebase 
         const firebaseConfig = {
           apiKey: "AIzaSyDmfFQebI0F8z6_jyn-dqqXVKDjrWVzrV0",
           authDomain: "dalaa-kersh.firebaseapp.com",
@@ -343,7 +347,7 @@
             const counterEl = document.getElementById('loadPercentage');
             const barFill = document.getElementById('progressBarFill');
             let count = 0;
-            const duration = 4000;
+            const duration = 3500; 
             const intervalTime = duration / 100;
 
             const timer = setInterval(() => {
@@ -357,9 +361,19 @@
             }, intervalTime);
         }
 
+        // دالة جلب المنيو مع Timeout
         async function fetchMenuFromSheet() {
             try {
-                const response = await fetch(GOOGLE_SHEET_CSV_URL);
+                // إنشاء متحكم لإلغاء الطلب لو خد وقت كبير
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 8000); // 8 ثواني كحد أقصى
+
+                // إضافة كاش باص لتجنب التحميل القديم
+                const urlWithCacheBuster = GOOGLE_SHEET_CSV_URL + "&t=" + new Date().getTime();
+
+                const response = await fetch(urlWithCacheBuster, { signal: controller.signal });
+                clearTimeout(timeoutId);
+
                 const data = await response.text();
                 const rows = data.split('\n').filter(row => row.trim().length > 0);
                 
@@ -399,8 +413,8 @@
                 }
                 return items;
             } catch (error) {
-                console.error("خطأ في جلب المنيو من الشيت:", error);
-                return [];
+                console.error("خطأ في جلب المنيو:", error);
+                return []; // إرجاع مصفوفة فاضية في حالة الخطأ
             }
         }
 
@@ -409,17 +423,36 @@
             renderFooterBranches();
             renderFooterComplaints();
 
-            menuData = await fetchMenuFromSheet();
-            
-            if (menuData.length === 0) {
-                document.getElementById('menuList').innerHTML = '<p style="text-align:center; padding:20px;">جاري تحميل المنيو أو تأكد من صحة لينك الشيت...</p>';
+            // 1. شوف لو في داتا محفوظة (كاش) اعرضها فوراً
+            const cachedData = localStorage.getItem('kababgy_cached_menu');
+            if (cachedData) {
+                try {
+                    menuData = JSON.parse(cachedData);
+                    renderNav();
+                } catch (e) { console.error("Cache error", e); }
             } else {
-                renderNav();
+                document.getElementById('menuList').innerHTML = '<div class="loading-text">جاري تحميل المنيو لأول مرة...</div>';
             }
 
+            // 2. جيب الداتا الجديدة في الخلفية
+            fetchMenuFromSheet().then(freshData => {
+                if (freshData && freshData.length > 0) {
+                    menuData = freshData;
+                    // احفظ الداتا الجديدة في الكاش
+                    localStorage.setItem('kababgy_cached_menu', JSON.stringify(menuData));
+                    renderNav();
+                } else if (!cachedData) {
+                    // لو مفيش نت ومفيش كاش
+                    document.getElementById('menuList').innerHTML = '<div class="loading-text" style="color:red;">تعذر تحميل المنيو. تأكد من اتصالك بالإنترنت.</div>';
+                }
+            });
+
             setTimeout(() => {
-                document.getElementById('splash-screen').classList.add('splash-hidden');
-            }, 4000);
+                const splash = document.getElementById('splash-screen');
+                splash.classList.add('splash-hidden');
+                // إخفاء الشاشة تماماً بعد انتهاء الأنيميشن عشان متغطيش الفوتر
+                setTimeout(() => { splash.style.display = 'none'; }, 500);
+            }, 3500);
         }
 
         function listenToBranchMenuStatus() {
