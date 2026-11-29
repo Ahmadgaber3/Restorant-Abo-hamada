@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>كبابجي أبو علاء | المنيو الرسمي</title>
+    <title>كبابجي أبو حمادة | المنيو الرسمي</title>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#5D4037">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -219,11 +219,11 @@
 
     <header>
         <div class="header-logo-container">
-            <img src="images/logooo.png" class="header-logo" alt="لوجو كبابجي أبو علاء" onerror="this.src='https://placehold.co/150x150/5D4037/FFF?text=Logo'">
+            <img src="images/logooo.png" class="header-logo" alt="لوجو كبابجي أبو حمادة" onerror="this.src='https://placehold.co/150x150/5D4037/FFF?text=Logo'">
         </div>
         <div class="header-brand-info">
-            <div class="app-inner-title">كبابجي أبو علاء</div>
-            <div class="app-inner-sub">Kababgy Abu Alaa</div>
+            <div class="app-inner-title">كبابجي أبو حمادة</div>
+            <div class="app-inner-sub">Kababgy Abu Hamada</div>
             <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn" title="الوضع الليلي / النهاري">🌙</button>
         </div>
         <div class="category-nav" id="catNav"></div>
@@ -236,7 +236,7 @@
     <footer class="restaurant-footer">
         <div class="branches-container" id="footerBranchesContainer"></div>
         <div class="complaints-container" id="footerComplaintsContainer" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px;"></div>
-        <p class="footer-rights">جميع الحقوق محفوظة لـ كبابجي أبو علاء 2026 ©</p>
+        <p class="footer-rights">جميع الحقوق محفوظة لـ كبابجي أبو حمادة 2026 ©</p>
         <div class="dev-credit">
             Designed by eng / Ahmed Jaber
             <a href="tel:01030252806">📞 01030252806</a>
@@ -253,8 +253,8 @@
         let currentActiveCategory = null;
 
         let singleBranchData = { 
-            id: 'kababgy_abu_alaa', 
-            name: 'كبابجي أبو علاء', 
+            id: 'kababgy_abu_hamada', 
+            name: 'كبابجي أبو حمادة', 
             address: 'شارع رين طابق الديابة - بولاق الدكرور', 
             displayPhone1: '01555557033', 
             displayPhone2: '01555557044',
@@ -308,7 +308,7 @@
         }
 
         // التحميل الفوري من الكاش
-        const cachedMenu = localStorage.getItem('kababgy_menu');
+        const cachedMenu = localStorage.getItem('kababgy_abu_hamada_menu');
         if (cachedMenu) {
             menuData = JSON.parse(cachedMenu);
             renderNav();
@@ -370,7 +370,7 @@
 
                     if (newItems.length > 0) {
                         menuData = newItems;
-                        localStorage.setItem('kababgy_menu', JSON.stringify(menuData));
+                        localStorage.setItem('kababgy_abu_hamada_menu', JSON.stringify(menuData));
                         renderNav();
                         renderFooter();
                         success = true;
