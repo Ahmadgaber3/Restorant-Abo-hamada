@@ -341,7 +341,6 @@
         async function fetchMenuFromSheet() {
             const targetUrl = encodeURIComponent(GOOGLE_SHEET_CSV_URL);
             
-            // الخيارات: cors.dev أولاً (أكثر استقراراً) ثم allorigins
             const proxyEndpoints = [
                 `https://proxy.cors.dev/raw?url=${targetUrl}`,
                 `https://api.allorigins.win/raw?url=${targetUrl}`
@@ -353,7 +352,7 @@
                 try {
                     console.log("محاولة الجلب عبر:", proxyUrl);
                     const controller = new AbortController();
-                    const timeoutId = setTimeout(() => controller.abort(), 8000); // 8 ثوانٍ كحد أقصى لكل محاولة
+                    const timeoutId = setTimeout(() => controller.abort(), 8000);
 
                     const response = await fetch(proxyUrl, { signal: controller.signal });
                     clearTimeout(timeoutId);
@@ -398,14 +397,13 @@
                         renderNav();
                         renderFooter();
                         success = true;
-                        break; // نجحنا، اخرج من الحلقة
+                        break;
                     } else {
                         throw new Error("البيانات فارغة أو تنسيقها غير صحيح");
                     }
 
                 } catch (err) {
                     console.warn("فشل الوسيط:", proxyUrl, err.message);
-                    // نكمل إلى الوسيط التالي
                 }
             }
 
@@ -434,12 +432,19 @@
                 currentActiveCategory = uniqueCats[0];
             }
 
-            document.getElementById('catNav').innerHTML = uniqueCats.map(cat => `
+            document.getElementById('catNav').innerHTML = uniqueCats.map(cat => {
+                // البحث عن أول صنف في القسم له صورة، أو أول صنف في القسم عموماً
+                const catItems = menuData.filter(item => item.category === cat);
+                const firstItemWithImg = catItems.find(item => item.img && item.img !== DEFAULT_IMG) || catItems[0];
+                const catImg = firstItemWithImg ? firstItemWithImg.img : DEFAULT_IMG;
+
+                return `
                 <div class="cat-item ${cat === currentActiveCategory ? 'active' : ''}" onclick="filterCat('${cat}', this)">
-                    <div class="cat-img-box"><img src="${IMAGES_PATH}${cat}.jpg" alt="${cat}" onerror="this.src='${DEFAULT_IMG}'"></div>
+                    <div class="cat-img-box"><img src="${catImg}" alt="${cat}" onerror="this.src='${DEFAULT_IMG}'"></div>
                     <span>${cat}</span>
                 </div>
-            `).join('');
+                `;
+            }).join('');
             
             filterCat(currentActiveCategory);
         }
