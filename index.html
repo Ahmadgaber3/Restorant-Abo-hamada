@@ -6,6 +6,7 @@
     <title>كبابجي أبو حمادة | المنيو الرسمي</title>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#5D4037">
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <link rel="apple-touch-icon" href="images/logooo.png">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -92,7 +93,7 @@
         }
         .splash-hidden { transform: translateY(-100%); opacity: 0; pointer-events: none; }
 
-        /* الهيدر البسيط: اللوجو في الأعلى وتحته البيانات والزر */
+        /* الهيدر البسيط: اللوجو في الأعلى وتحته البيانات والأزرار */
         header {
             background: var(--header-bg);
             position: sticky;
@@ -144,8 +145,14 @@
             font-weight: 700;
             color: var(--desc-text);
         }
-        .theme-toggle {
+        .header-actions {
             margin-top: 4px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .theme-toggle {
             padding: 4px 12px;
             height: 30px;
             background: var(--bg);
@@ -161,6 +168,25 @@
             transition: transform 0.15s ease;
         }
         .theme-toggle:active { transform: scale(0.94); }
+
+        .install-app-btn {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            height: 30px;
+            padding: 4px 13px;
+            background: var(--accent);
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 3px 8px var(--card-shadow);
+            transition: transform 0.15s ease, opacity 0.2s ease;
+        }
+        .install-app-btn:active { transform: scale(0.94); }
 
         /* شريط التصنيفات */
         .category-nav { display: flex; overflow-x: auto; white-space: nowrap; padding: 10px 14px; gap: 16px; scrollbar-width: none; background: var(--header-bg); width: 100%; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); scroll-behavior: smooth; margin-top: 2px; -webkit-overflow-scrolling: touch; }
@@ -224,7 +250,10 @@
         <div class="header-brand-info">
             <div class="app-inner-title">كبابجي أبو حمادة</div>
             <div class="app-inner-sub">Kababgy Abu Hamada</div>
-            <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn" title="الوضع الليلي / النهاري">🌙</button>
+            <div class="header-actions">
+                <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn" title="الوضع الليلي / النهاري">🌙</button>
+                <button class="install-app-btn" id="installAppBtn" type="button">📲 تثبيت التطبيق</button>
+            </div>
         </div>
         <div class="category-nav" id="catNav"></div>
     </header>
@@ -263,6 +292,64 @@
 
         let isDataReady = false;
         let isTimerDone = false;
+
+        // --- إدارة تثبيت التطبيق (PWA) ---
+        let deferredInstallPrompt = null;
+        const installBtn = document.getElementById('installAppBtn');
+
+        function isAppInstalled() {
+            return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        }
+
+        function hideInstallButton() {
+            if (installBtn) {
+                installBtn.style.display = 'none';
+            }
+        }
+
+        if (isAppInstalled()) {
+            hideInstallButton();
+        }
+
+        window.addEventListener('beforeinstallprompt', (event) => {
+            if (isAppInstalled()) {
+                hideInstallButton();
+                return;
+            }
+            event.preventDefault();
+            deferredInstallPrompt = event;
+            if (installBtn) {
+                installBtn.style.display = 'inline-flex';
+            }
+        });
+
+        if (installBtn) {
+            installBtn.addEventListener('click', async () => {
+                if (!deferredInstallPrompt) {
+                    hideInstallButton();
+                    return;
+                }
+                deferredInstallPrompt.prompt();
+                const choiceResult = await deferredInstallPrompt.userChoice;
+                deferredInstallPrompt = null;
+                if (choiceResult && choiceResult.outcome === 'accepted') {
+                    hideInstallButton();
+                }
+            });
+        }
+
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            hideInstallButton();
+        });
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch((err) => {
+                    console.warn('فشل تسجيل Service Worker:', err);
+                });
+            });
+        }
 
         function hideSplashIfReady() {
             if (isDataReady && isTimerDone) {
