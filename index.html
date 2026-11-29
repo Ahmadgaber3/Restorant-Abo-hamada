@@ -26,7 +26,7 @@
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent; }
         body { background-color: var(--bg); color: var(--main-text); line-height: 1.6; overflow-x: hidden; padding-bottom: 30px; }
 
-        /* شاشة البداية والعداد (مغطاة بالكامل من الأسفل + عداد وهيدر أوضح وأبسط تحت اللوجو) */
+        /* شاشة البداية والعداد */
         #splash-screen {
             position: fixed;
             inset: 0;
@@ -45,23 +45,6 @@
             align-items: center;
             padding: 36px 20px 175px 20px;
             transition: 0.45s ease-out;
-        }
-        .splash-mini-header {
-            text-align: center;
-            color: #ffffff;
-            margin-bottom: 18px;
-        }
-        .splash-mini-title {
-            font-size: 1.25rem;
-            font-weight: 900;
-            letter-spacing: 0.3px;
-            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-        }
-        .splash-mini-sub {
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: #EFEBE9;
-            opacity: 0.92;
         }
         .loader-content {
             text-align: center;
@@ -228,10 +211,6 @@
 <body>
 
     <div id="splash-screen">
-        <div class="splash-mini-header">
-            <div class="splash-mini-title">كبابجي أبو علاء</div>
-            <div class="splash-mini-sub">Kababgy Abu Alaa</div>
-        </div>
         <div class="loader-content">
             <div class="loading-bar"><span id="progressBarFill"></span></div>
             <div class="creative-counter">جاري التحميل # <span id="loadPercentage">0</span>%</div>
