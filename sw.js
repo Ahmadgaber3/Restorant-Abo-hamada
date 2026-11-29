@@ -1,4 +1,4 @@
-const CACHE_NAME = 'abu-hamada-menu-v1';
+const CACHE_NAME = 'abu-hamada-menu-v2';
 const STATIC_ASSETS = [
   './',
   './index.html',
