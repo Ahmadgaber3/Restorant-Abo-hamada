@@ -26,19 +26,87 @@
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent; }
         body { background-color: var(--bg); color: var(--main-text); line-height: 1.6; overflow-x: hidden; padding-bottom: 30px; }
 
-        /* شاشة البداية والعداد */
+        /* شاشة البداية والعداد (مغطاة بالكامل من الأسفل + عداد وهيدر أوضح وأبسط تحت اللوجو) */
         #splash-screen {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background-image: radial-gradient(circle, rgba(93, 64, 55, 0.15) 0%, rgba(0, 0, 0, 0.1) 100%), url('images/splash-bg.jpg');
-            background-size: cover; background-position: center; background-repeat: no-repeat;
-            z-index: 9999; display: flex; justify-content: center; align-items: flex-end;
-            padding: 0 20px 190px 20px; transition: 0.5s ease-out; filter: brightness(105%) contrast(100%);
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100dvh;
+            min-height: 100vh;
+            background-color: #1A1514;
+            background-image: linear-gradient(to bottom, rgba(26, 21, 20, 0.35), rgba(26, 21, 20, 0.65)), url('images/splash-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 36px 20px 175px 20px;
+            transition: 0.45s ease-out;
         }
-        .loader-content { text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; max-width: 360px; padding: 0 15px; }
-        .loading-bar { width: 100%; max-width: 260px; height: 8px; background: rgba(0, 0, 0, 0.15); margin: 0 auto 15px auto; border-radius: 10px; overflow: hidden; position: relative; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); }
-        .loading-bar span { display: block; width: 0%; height: 100%; background: var(--accent); border-radius: 10px; transition: width 0.04s linear; }
-        .creative-counter { font-size: 1.2rem; font-weight: 900; color: #ffffff; background: rgba(62, 39, 35, 0.85); padding: 10px 24px; border-radius: 35px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3); border: 1.5px solid rgba(255, 255, 255, 0.4); }
-        .creative-counter span { color: #D7CCC8; font-variant-numeric: tabular-nums; font-size: 1.25rem; }
+        .splash-mini-header {
+            text-align: center;
+            color: #ffffff;
+            margin-bottom: 18px;
+        }
+        .splash-mini-title {
+            font-size: 1.25rem;
+            font-weight: 900;
+            letter-spacing: 0.3px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+        }
+        .splash-mini-sub {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #EFEBE9;
+            opacity: 0.92;
+        }
+        .loader-content {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 320px;
+        }
+        .loading-bar {
+            width: 100%;
+            max-width: 240px;
+            height: 7px;
+            background: rgba(255, 255, 255, 0.25);
+            margin: 0 auto 14px auto;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .loading-bar span {
+            display: block;
+            width: 0%;
+            height: 100%;
+            background: #ffffff;
+            border-radius: 999px;
+            transition: width 0.04s linear;
+        }
+        .creative-counter {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #ffffff;
+            background: rgba(45, 35, 33, 0.88);
+            padding: 8px 20px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+        }
+        .creative-counter span {
+            color: #FFE0B2;
+            font-variant-numeric: tabular-nums;
+            font-weight: 900;
+        }
         .splash-hidden { transform: translateY(-100%); opacity: 0; pointer-events: none; }
 
         /* الهيدر البسيط: اللوجو في الأعلى وتحته البيانات والزر */
@@ -123,8 +191,8 @@
         
         /* التصميم الجديد للكارت */
         .menu-list { padding: 15px; max-width: 600px; margin: auto; min-height: 50vh; }
-        .food-card { background: var(--white); border-radius: 16px; margin-bottom: 12px; display: flex; padding: 12px; gap: 10px; align-items: center; box-shadow: 0 3px 12px var(--card-shadow); border: 1px solid var(--border-color); }
-        .item-img-box { width: 90px; height: 90px; border-radius: 12px; overflow: hidden; background: #f9f9f9; flex-shrink: 0; border: 1px solid #eee; }
+        .food-card { background: var(--white); border-radius: 16px; margin-bottom: 12px; display: flex; padding: 12px; gap: 12px; align-items: center; box-shadow: 0 3px 12px var(--card-shadow); border: 1px solid var(--border-color); }
+        .item-img-box { width: 130px; height: 130px; border-radius: 14px; overflow: hidden; background: #f9f9f9; flex-shrink: 0; border: 1px solid #eee; }
         .item-img-box img { width: 100%; height: 100%; object-fit: cover; }
         .food-info { flex: 1; display: flex; flex-direction: column; justify-content: center; }
         .food-name { font-weight: 800; font-size: 1rem; color: var(--main-text); margin-bottom: 4px; line-height: 1.2; }
@@ -160,9 +228,13 @@
 <body>
 
     <div id="splash-screen">
+        <div class="splash-mini-header">
+            <div class="splash-mini-title">كبابجي أبو علاء</div>
+            <div class="splash-mini-sub">Kababgy Abu Alaa</div>
+        </div>
         <div class="loader-content">
             <div class="loading-bar"><span id="progressBarFill"></span></div>
-            <div class="creative-counter">أشهى المشويات في مصر # <span id="loadPercentage">0</span>%</div>
+            <div class="creative-counter">جاري التحميل # <span id="loadPercentage">0</span>%</div>
         </div>
     </div>
 
@@ -218,7 +290,7 @@
                 const splash = document.getElementById('splash-screen');
                 if (splash && !splash.classList.contains('splash-hidden')) {
                     splash.classList.add('splash-hidden');
-                    setTimeout(() => splash.style.display = 'none', 500);
+                    setTimeout(() => splash.style.display = 'none', 450);
                 }
             }
         }
