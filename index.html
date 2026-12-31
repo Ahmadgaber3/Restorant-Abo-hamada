@@ -277,6 +277,9 @@
         const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRkVSqzCPUr8TMA1VzSGXUjJ9OrGJDSpxIfcSqZgJNdlMpg-40QtSwzyDlkDJk19z5-fkA3d7IMvNOZ/pub?output=csv"; 
         const IMAGES_PATH = "./images/"; 
         const DEFAULT_IMG = "https://placehold.co/200x200/f5efeb/5d4037?text=Food";
+
+        // ✅ أسماء صور جديدة لأول 3 أصناف في قسم الصواني (لكسر الكاش)
+        const TRAY_FIRST_THREE_IMAGES = ['sanya_first.jpg', 'sanya_second.jpg', 'sanya_third.jpg'];
         
         let menuData = [];
         let currentActiveCategory = null;
@@ -395,10 +398,22 @@
             return result;
         }
 
+        // ✅ استبدال صور أول 3 أصناف في قسم الصواني (لكسر الكاش)
+        function applyTrayImageOverrides() {
+            let idx = 0;
+            for (let i = 0; i < menuData.length && idx < TRAY_FIRST_THREE_IMAGES.length; i++) {
+                if (menuData[i].category === 'صواني') {
+                    menuData[i].img = IMAGES_PATH + TRAY_FIRST_THREE_IMAGES[idx];
+                    idx++;
+                }
+            }
+        }
+
         // التحميل الفوري من الكاش
         const cachedMenu = localStorage.getItem('kababgy_abu_hamada_menu');
         if (cachedMenu) {
             menuData = JSON.parse(cachedMenu);
+            applyTrayImageOverrides(); // ✅
             renderNav();
             renderFooter();
             isDataReady = true;
@@ -458,6 +473,7 @@
 
                     if (newItems.length > 0) {
                         menuData = newItems;
+                        applyTrayImageOverrides(); // ✅
                         localStorage.setItem('kababgy_abu_hamada_menu', JSON.stringify(menuData));
                         renderNav();
                         renderFooter();
